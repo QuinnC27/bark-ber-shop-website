@@ -41,7 +41,7 @@ const SALON = {
   },
 
   // Opening hours by day (0 = Sunday). [open, close] in 24h hours, or null when closed.
-  hours: { 0: null, 1: null, 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [9, 15] },
+  hours: { 0: null, 1: null, 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 17] },
 
   // Rotating messages in the top bar; the live open/closed status always shows first.
   announcements: [
