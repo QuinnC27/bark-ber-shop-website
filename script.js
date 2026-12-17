@@ -6,8 +6,8 @@ const SALON = {
   name: "Bark-Ber Shop",
   phone: '+15555550123',              // TODO real phone, E.164 format
   phoneDisplay: '(555) 555-0123',     // TODO
-  textPhone: '+15555550123',          // TODO number that receives texts
-  textDisplay: '(555) 555-0123',      // TODO
+  textPhone: '+18338056084',          // number that receives texts
+  textDisplay: '(833) 805-6084',
   email: 'hello@thebarkbershopclt.com',
   addressLines: ['Laurel Oaks Farm Dog Kennel', '16219 Youngblood Rd.', 'Charlotte, NC 28278'],
   instagram: 'https://www.instagram.com/', // TODO
