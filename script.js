@@ -8,7 +8,7 @@ const SALON = {
   textDisplay: '(833) 805-6084',
   email: 'hello@thebarkbershopclt.com',
   addressLines: ['Laurel Oaks Farm Dog Kennel', '16219 Youngblood Rd.', 'Charlotte, NC 28278'],
-  instagram: 'https://www.instagram.com/', // TODO
+  instagram: 'https://www.instagram.com/thebarkbershopclt/',
   facebook: 'https://www.facebook.com/TheBarkBerShopCLT',
   timeZone: 'America/New_York',       // TODO salon's time zone
 
