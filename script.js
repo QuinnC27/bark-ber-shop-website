@@ -4,8 +4,6 @@
 // =============================================================================
 const SALON = {
   name: "Bark-Ber Shop",
-  phone: '+15555550123',              // TODO real phone, E.164 format
-  phoneDisplay: '(555) 555-0123',     // TODO
   textPhone: '+18338056084',          // number that receives texts
   textDisplay: '(833) 805-6084',
   email: 'hello@thebarkbershopclt.com',
@@ -255,10 +253,6 @@ function getSalonStatus() {
   }).join('<br>');
   const addressQuery = encodeURIComponent(SALON.addressLines.join(', '));
 
-  document.querySelectorAll('[data-salon-call]').forEach(function (a) {
-    a.href = 'tel:' + SALON.phone;
-    if (/\(\d{3}\)/.test(a.textContent)) a.textContent = a.textContent.replace(/\(\d{3}\) \d{3}-\d{4}/, SALON.phoneDisplay);
-  });
   document.querySelectorAll('[data-salon-text]').forEach(function (a) {
     a.href = 'sms:' + SALON.textPhone;
     if (/\(\d{3}\)/.test(a.textContent)) a.textContent = SALON.textDisplay;
@@ -539,7 +533,7 @@ function sendToSalon(subject, fields) {
       })
       .catch(function () {
         status.className = 'form-status is-error';
-        status.textContent = 'That didn’t go through. Please call or text ' + SALON.phoneDisplay + '.';
+        status.textContent = 'That didn’t go through. Please text us at ' + SALON.textDisplay + '.';
       })
       .finally(function () { submit.disabled = false; });
   });
@@ -972,7 +966,6 @@ function sendToSalon(subject, fields) {
 
   const actions = {
     book: { label: SALON.bookingUrl ? 'Book online' : 'Request a time', onClick: go(bookingHref(), 'book') },
-    call: { label: 'Call now', onClick: go('tel:' + SALON.phone, 'call') },
     text: { label: 'Text us', onClick: go('sms:' + SALON.textPhone, 'text') },
     textBack: { label: 'Have the salon text me', onClick: function () { startIntake('textBack'); } },
     callback: { label: 'Request a callback', onClick: function () { startIntake('callback'); } },
@@ -983,7 +976,7 @@ function sendToSalon(subject, fields) {
   };
   function primaryActions() {
     return status.isOpen
-      ? [actions.book, actions.call, actions.text, actions.callback]
+      ? [actions.book, actions.text, actions.callback]
       : [actions.book, actions.text, actions.textBack, actions.email];
   }
 
@@ -1005,7 +998,7 @@ function sendToSalon(subject, fields) {
       options: primaryActions },
     { key: 'nervous', words: ['nervous', 'anxious', 'scared', 'aggressive', 'bite', 'senior', 'old dog', 'reactive', 'rescue'],
       reply: function () { return 'We go at your dog’s pace, with breaks whenever they need one, and never rush. Mention any anxieties or sensitive spots when you book so we can plan ahead.'; },
-      options: function () { return [actions.book, actions.call]; } },
+      options: function () { return [actions.book, actions.text]; } },
     { key: 'vaccines', words: ['vaccin', 'shot', 'rabies', 'bordetella', 'record'],
       reply: function () { return 'We ask for current rabies records; Bordetella is recommended. You can text or email a photo of them before the visit.'; },
       options: function () { return [actions.text, actions.email]; } },
@@ -1013,8 +1006,8 @@ function sendToSalon(subject, fields) {
       reply: function () { return 'Comfort comes first. Heavily matted coats are usually shaved short so the skin can breathe, and a $20 matting fee applies. We always talk with you before starting.'; },
       options: function () { return [actions.book]; } },
     { key: 'cancel', words: ['cancel', 'reschedule', 'late', 'no show', 'change my'],
-      reply: function () { return 'Please give us 24 hours’ notice to cancel or reschedule. The quickest way is to text or call us.'; },
-      options: function () { return [actions.text, actions.call]; } },
+      reply: function () { return 'Please give us 24 hours’ notice to cancel or reschedule. The quickest way is to text us.'; },
+      options: function () { return [actions.text]; } },
     { key: 'duration', words: ['how long', 'take', 'pick up', 'pickup', 'ready', 'drop off', 'drop-off'],
       reply: function () { return 'Most full grooms take 2–3 hours and baths about 1–1.5 hours. We’ll text you a photo as soon as your pup is ready.'; },
       options: function () { return [actions.book]; } },
@@ -1025,8 +1018,8 @@ function sendToSalon(subject, fields) {
       reply: function () { return 'Our Puppy Package is a short, positive first visit for young pups: bath, face and feet tidy, nails, and lots of treats. $75.'; },
       options: function () { return [actions.book]; } },
     { key: 'cats', words: ['cat', 'kitten', 'feline'],
-      reply: function () { return 'We specialize in dogs. Give us a call and we can point you in the right direction for cats.'; },
-      options: function () { return [actions.call]; } },
+      reply: function () { return 'We specialize in dogs. Text us and we can point you in the right direction for cats.'; },
+      options: function () { return [actions.text]; } },
     { key: 'human', words: ['human', 'person', 'talk to', 'speak', 'call me', 'callback', 'someone'],
       reply: function () { return 'Happy to connect you with the team.'; }, options: primaryActions },
     { key: 'thanks', words: ['thank', 'thanks', 'great', 'awesome', 'perfect'],
@@ -1107,7 +1100,7 @@ function sendToSalon(subject, fields) {
         [actions.prices, actions.hours]);
       })
       .catch(function () {
-        say('Hmm, that didn’t send. The fastest way to reach us is a call or text.', [actions.call, actions.text]);
+        say('Hmm, that didn’t send. The fastest way to reach us is a text.', [actions.text]);
       });
   }
 
