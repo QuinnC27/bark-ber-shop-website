@@ -9,7 +9,7 @@ const SALON = {
   email: 'hello@thebarkbershopclt.com',
   addressLines: ['Laurel Oaks Farm Dog Kennel', '16219 Youngblood Rd.', 'Charlotte, NC 28278'],
   instagram: 'https://www.instagram.com/', // TODO
-  facebook: 'https://www.facebook.com/',   // TODO
+  facebook: 'https://www.facebook.com/TheBarkBerShopCLT',
   timeZone: 'America/New_York',       // TODO salon's time zone
 
   // Online booking page (DaySmart, MoeGo, Gingr, Square...). Leave empty to use the
