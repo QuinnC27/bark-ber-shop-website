@@ -10,6 +10,7 @@ const SALON = {
   addressLines: ['Laurel Oaks Farm Dog Kennel', '16219 Youngblood Rd.', 'Charlotte, NC 28278'],
   instagram: 'https://www.instagram.com/thebarkbershopclt/',
   facebook: 'https://www.facebook.com/TheBarkBerShopCLT',
+  appStore: 'https://apps.apple.com/us/app/bark-ber-shop/id6847315029',
   timeZone: 'America/New_York',       // TODO salon's time zone
 
   // Online booking page (DaySmart, MoeGo, Gingr, Square...). Leave empty to use the
@@ -44,6 +45,7 @@ const SALON = {
   // Rotating messages in the top bar; the live open/closed status always shows first.
   announcements: [
     { text: 'New clients welcome · Request your first visit', href: '#book' },
+    { text: 'Get the Bark-Ber Shop app on the App Store', href: 'app' },
     { text: 'Proud Animal Behavior College mentor facility', href: '#abc-partner' },
     { text: 'Nail trims are walk-in friendly when a groomer is free', href: '#services' },
     { text: 'See fresh cuts on Instagram', href: 'instagram' }
@@ -367,6 +369,7 @@ document.addEventListener('click', function (e) {
   const dot = rotator.querySelector('[data-status-dot]');
   const resolve = function (href) {
     if (href === 'instagram') return SALON.instagram;
+    if (href === 'app') return SALON.appStore;
     if (href === '#book') return bookingHref();
     return href;
   };
