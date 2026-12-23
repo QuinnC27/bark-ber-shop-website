@@ -68,6 +68,16 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- App download banner (dismissible; remembered in localStorage) -->
+    <aside class="app-banner" data-app-banner aria-label="Download the Bark-Ber Shop app">
+      <div class="app-banner-inner">
+        <img class="app-banner-icon" src="/assets/app-icon-192.png" alt="" width="40" height="40">
+        <p class="app-banner-text"><strong><span class="ab-wide">Download the </span>Bark-Ber Shop app</strong> <span class="ab-sub">Book grooms, see your pup's visits, and get updates from the salon.</span></p>
+        <a class="app-banner-cta" href="https://apps.apple.com/us/app/bark-ber-shop/id6847315029" target="_blank" rel="noopener"><span class="ab-wide">Get it on the App Store</span><span class="ab-narrow">Download</span></a>
+        <button class="app-banner-close" type="button" data-app-banner-close aria-label="Dismiss app banner">&times;</button>
+      </div>
+    </aside>
+
     <!-- Announcement bar: live open/closed status first, then the messages listed in script.js -->
     <div class="announce" data-announcement-rotator>
       <div class="announce-inner">

@@ -1139,3 +1139,16 @@ function sendToSalon(subject, fields) {
     respond(text);
   });
 }());
+
+// Top app download banner: hide it for good once the visitor closes it
+(function initAppBanner() {
+  const banner = document.querySelector('[data-app-banner]');
+  const close = document.querySelector('[data-app-banner-close]');
+  if (!banner) return;
+  const storageKey = 'barkber-app-banner-dismissed';
+  try { if (window.localStorage.getItem(storageKey)) banner.hidden = true; } catch (error) {}
+  if (close) close.addEventListener('click', function () {
+    banner.hidden = true;
+    try { window.localStorage.setItem(storageKey, '1'); } catch (error) {}
+  });
+}());
