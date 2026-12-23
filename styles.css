@@ -577,3 +577,77 @@ address { font-style: normal; font: 500 22px/1.5 var(--font-display); margin-bot
   .lp-hero-grid { gap: 24px; }
 }
 .lp-online { text-align: center; margin-top: 18px; }
+
+
+/* =============================================================================
+   POP: bolder brand accents (barber stripe, offset shadows, sticker, lift on hover)
+   ============================================================================= */
+/* Barber-pole underline on section headings */
+.section-head h2::after, .intro h2::after, .split-copy h2::after {
+  content: ""; display: block; width: 96px; height: 12px; margin: 20px auto 0; border-radius: 6px;
+  border: 2px solid var(--ink); box-sizing: border-box;
+  background: repeating-linear-gradient(-55deg, var(--red) 0 7px, var(--bg) 7px 12px, var(--ink) 12px 19px, var(--bg) 19px 24px);
+}
+.split-copy h2::after { margin-left: 0; }
+
+/* Faint pinstripe texture on tinted sections */
+.section-tint { background-image: repeating-linear-gradient(-45deg, rgba(200, 35, 44, .04) 0 2px, transparent 2px 16px); }
+
+/* Hero sticker */
+.hero-sticker {
+  position: absolute; bottom: clamp(48px, 5vw, 64px); right: clamp(16px, 3vw, 36px); z-index: 3;
+  width: clamp(104px, 10vw, 140px); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; text-align: center;
+  background: var(--red); color: var(--bg); transform: rotate(-12deg);
+  box-shadow: 4px 4px 0 var(--ink); border: 3px solid var(--bg); outline: 2px dashed rgba(253, 246, 232, .6); outline-offset: -10px;
+  font: 400 clamp(19px, 1.9vw, 26px)/1 var(--font-script);
+}
+.hero-sticker em { display: block; margin-top: 6px; font: 700 normal clamp(9px, .8vw, 11px)/1 var(--font-display); letter-spacing: .2em; text-transform: uppercase; }
+
+/* Stats as bold tiles */
+.stats { border-top: 0; padding-top: 0; gap: clamp(14px, 3vw, 28px); }
+.stats div { flex: 0 1 190px; padding: 24px 18px; background: var(--white); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--red); }
+.stats dd { font-size: clamp(40px, 4.8vw, 58px); }
+
+/* Services as cards */
+.service-list { gap: 26px; }
+.service { padding: 26px 28px 22px; background: var(--white); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--red); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.service:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--red); }
+.svc-extras { margin-top: 40px; }
+
+/* Photo strip + gallery: offset shadows in alternating brand colors */
+.strip-track { padding-block: 4px 10px; }
+.strip-track picture { border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--red); }
+.strip-track picture:nth-child(even) { box-shadow: 5px 5px 0 var(--ink); border-color: var(--red); }
+.gallery { gap: 22px; }
+.gallery-item { flex-basis: calc((100% - 44px) / 3); box-shadow: 5px 5px 0 var(--red); transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.gallery-item:nth-child(even) { box-shadow: 5px 5px 0 var(--ink); }
+.gallery-item:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--red); }
+
+/* Buttons lift on hover */
+.btn { transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s var(--ease); }
+.btn-dark:hover, .btn-app:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.btn-line { box-shadow: 3px 3px 0 var(--ink); }
+.btn-line:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--red); }
+
+/* Join-the-pack links fill red on hover */
+.pack-link { transition: background .25s ease, color .25s ease; }
+.pack-link:hover { background: var(--red); color: var(--bg); }
+.pack-link:hover span { color: var(--bg); }
+
+@media (max-width: 860px) {
+  .service-list { grid-template-columns: 1fr; }
+  .gallery { gap: 16px; }
+  .gallery-item { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 600px) {
+  .stats div { flex: 1 1 0; padding: 18px 8px; box-shadow: 4px 4px 0 var(--red); }
+  .stats dd { font-size: 34px; }
+  .hero-sticker { width: 84px; bottom: 44px; right: 14px; font-size: 16px; outline-offset: -7px; border-width: 2px; }
+  .hero-sticker em { font-size: 7px; letter-spacing: .14em; margin-top: 4px; }
+  .stats dt { font-size: 10px; letter-spacing: .12em; }
+  .service { padding: 22px 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service:hover, .gallery-item:hover, .btn:hover { transform: none; }
+}
