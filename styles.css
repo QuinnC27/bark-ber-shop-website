@@ -2,8 +2,11 @@
    script headlines (Lobster), slab-serif labels (Zilla Slab), and barber-stripe accents. */
 :root {
   --bg: #fdf6e8;          /* the logo's cream */
-  --tint: #f7ebd3;
-  --tint-deep: #efdfc1;
+  --tint: #e2f2fc;        /* light barber-pole blue */
+  --tint-deep: #cae6f8;
+  --sky: #6db8e8;
+  --sun: #ffd23f;          /* sunny yellow accent */
+  --sun-soft: #fff2c2;
   --ink: #0b1f38;         /* the logo's navy */
   --ink-soft: #22364f;
   --muted: #56617a;
@@ -188,7 +191,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .service { padding: 28px 0; border-top: 2px solid var(--ink); display: flex; flex-direction: column; gap: 10px; }
 .svc-head { display: flex; align-items: baseline; gap: 14px; }
 .svc-head h3 { font-size: 25px; font-weight: 700; white-space: nowrap; }
-.svc-dots { flex: 1; border-bottom: 2px dotted #c9b48f; transform: translateY(-6px); min-width: 20px; }
+.svc-dots { flex: 1; border-bottom: 2px dotted #9fcbea; transform: translateY(-6px); min-width: 20px; }
 .price { font: 700 24px/1 var(--font-display); color: var(--red); white-space: nowrap; transition: opacity .15s ease; }
 .price.is-changing { opacity: 0; }
 .service p { color: var(--ink-soft); }
@@ -651,3 +654,56 @@ address { font-style: normal; font: 500 22px/1.5 var(--font-display); margin-bot
 @media (prefers-reduced-motion: reduce) {
   .service:hover, .gallery-item:hover, .btn:hover { transform: none; }
 }
+
+
+/* =============================================================================
+   BRIGHT & HAPPY: sky blue + sunny yellow around the navy/red brand
+   ============================================================================= */
+/* Top bars: lighter and cheerful instead of two navy bars */
+.app-banner { background: var(--tint-deep); color: var(--ink); border-bottom: 0; }
+.app-banner-text .ab-sub { color: var(--ink-soft); }
+.app-banner-close { color: var(--ink-soft); }
+.app-banner-close:hover, .app-banner-close:focus-visible { background: rgba(11, 31, 56, .1); color: var(--ink); }
+.app-banner-cta:hover, .app-banner-cta:focus-visible { background: var(--ink); color: var(--bg); }
+.announce { background: var(--sun); color: var(--ink); font-weight: 500; }
+.announce-toggle { border-color: rgba(11, 31, 56, .35); }
+
+/* Sunny glow behind the hero headline */
+.hero-copy { background: radial-gradient(circle at 78% 22%, var(--sun-soft) 0, rgba(255, 242, 194, 0) 58%), var(--bg); }
+
+/* Sticker goes sunny */
+.hero-sticker { background: var(--sun); color: var(--ink); box-shadow: 4px 4px 0 var(--red); border-color: #fff; outline-color: rgba(11, 31, 56, .35); }
+
+/* Tinted sections: soft sky with a white pinstripe */
+.section-tint { background-color: var(--tint); background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .55) 0 2px, transparent 2px 16px); }
+
+/* Stats tiles: red, yellow, blue shadows */
+.stats div { background: #fff; }
+.stats div:nth-child(2) { box-shadow: 5px 5px 0 var(--sun); }
+.stats div:nth-child(3) { box-shadow: 5px 5px 0 var(--sky); }
+
+/* Cards on white so they glow against the sky */
+.service, .gallery-item, .review, .book-form, .lp-form-card { background-color: #fff; }
+.service:hover { background: #fffbea; }
+
+/* Photos: alternate red and sky shadows (no more navy) */
+.strip-track picture:nth-child(even) { box-shadow: 5px 5px 0 var(--sky); border-color: var(--ink); }
+.gallery-item:nth-child(even) { box-shadow: 5px 5px 0 var(--sky); }
+.gallery-item:nth-child(3n) { box-shadow: 5px 5px 0 var(--sun); }
+.gallery-item:hover { transform: translate(-3px, -3px) rotate(-1deg); }
+
+/* App section: bright red band instead of navy */
+.app-band { background: var(--red); }
+.app-band .kicker::before, .app-band .kicker::after { background: var(--sun); }
+.app-copy p:not(.kicker) { color: #ffe3e4; }
+.app-icon { box-shadow: 4px 4px 0 var(--ink); }
+.btn-app { box-shadow: 3px 3px 0 var(--ink); }
+.btn-app:hover { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+
+/* Join-the-pack hover: sunny */
+.pack-link:hover { background: var(--sun); color: var(--ink); }
+.pack-link:hover span { color: var(--red); }
+
+/* Sticker wiggles on hover */
+@keyframes wiggle { 0%, 100% { transform: rotate(-12deg); } 25% { transform: rotate(-4deg) scale(1.05); } 75% { transform: rotate(-18deg) scale(1.05); } }
+.hero-carousel:hover .hero-sticker { animation: wiggle .7s var(--ease); }
