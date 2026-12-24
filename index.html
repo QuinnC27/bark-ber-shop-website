@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/assets/photos/hero-doodle-1600.webp" imagesrcset="/assets/photos/hero-doodle-900.webp 900w, /assets/photos/hero-doodle-1600.webp 1600w" imagesizes="(max-width: 860px) 100vw, 60vw">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css?v=20261224b">
 
     <script type="application/ld+json">
     {
@@ -67,6 +67,17 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Background video: a groomer at work (Pexels, free license), faded behind the whole page -->
+    <video class="page-bg-video" autoplay muted loop playsinline preload="auto" poster="/assets/video/groomer-bg-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="/assets/video/groomer-bg.mp4" type="video/mp4">
+    </video>
+    <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('.page-bg-video'); v.removeAttribute('autoplay'); v.pause(); }</script>
+
+    <!-- Holiday banner: wreath background with a Happy Holidays greeting (hides itself after Jan 6, 2027) -->
+    <aside class="holiday-banner" data-holiday-banner aria-label="Happy Holidays">
+      <p class="holiday-text">Happy Holidays<span>from all of us at the Bark-Ber Shop</span></p>
+    </aside>
+    <script>if (Date.now() > Date.UTC(2027, 0, 7, 5)) document.querySelector('[data-holiday-banner]').hidden = true;</script>
 
     <!-- App download banner (dismissible; remembered in localStorage) -->
     <aside class="app-banner" data-app-banner aria-label="Download the Bark-Ber Shop app">
@@ -108,7 +119,7 @@
     <main id="main">
       <!-- Hero -->
       <section class="hero" data-hero>
-        <div class="hero-photo hero-carousel" data-hero-carousel aria-roledescription="carousel" aria-label="Freshly groomed pups">
+        <div class="hero-photo hero-carousel" data-hero-carousel aria-roledescription="carousel" aria-label="Freshly groomed pups and salon news">
           <picture class="hero-slide is-active" aria-roledescription="slide" aria-label="1 of 6">
             <source type="image/webp" srcset="/assets/photos/hero-doodle-900.webp 900w, /assets/photos/hero-doodle-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw">
             <img src="/assets/photos/hero-doodle-1600.jpg" alt="Freshly groomed apricot doodle wearing a checked bandana" width="1600" height="1200">
@@ -133,6 +144,15 @@
             <source type="image/webp" srcset="/assets/photos/hero-bichon-800.webp 800w, /assets/photos/hero-bichon-1254.webp 1254w" sizes="(max-width: 860px) 100vw, 60vw">
             <img src="/assets/photos/hero-bichon-1254.jpg" alt="White bichon frise in a navy bow tie at the Bark-Ber Shop" width="1254" height="1254" loading="lazy">
           </picture>
+          <!-- One announcement per slide, in the same order as the photos; script.js shows the matching one -->
+          <div class="hero-captions">
+            <a class="hero-caption is-active" href="#book" data-book data-hero-caption><span class="hc-kicker">Now booking</span><strong class="hc-title">A fresh cut for the holidays</strong><span class="hc-cta">Book now →</span></a>
+            <a class="hero-caption" href="/partner/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Daycares &amp; vets</span><strong class="hc-title">Partner with us</strong><span class="hc-cta">Let’s team up →</span></a>
+            <a class="hero-caption" href="/careers/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">We’re hiring</span><strong class="hc-title">Groomers &amp; bathers wanted</strong><span class="hc-cta">Apply now →</span></a>
+            <a class="hero-caption" href="/gift-cards/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Treat a friend</span><strong class="hc-title">Give the gift of a fresh groom</strong><span class="hc-cta">Get a gift card →</span></a>
+            <a class="hero-caption" href="/volunteer/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Rescues &amp; shelters</span><strong class="hc-title">Volunteer grooming</strong><span class="hc-cta">Request help →</span></a>
+            <a class="hero-caption" href="https://apps.apple.com/us/app/bark-ber-shop/id6847315029" target="_blank" rel="noopener" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Now on iPhone</span><strong class="hc-title">Get the Bark-Ber Shop app</strong><span class="hc-cta">Download →</span></a>
+          </div>
           <div class="hero-sticker" aria-hidden="true"><span>Fresh cuts<em>Happy tails</em></span></div>
           <button class="hero-nav hero-prev" type="button" data-hero-prev aria-label="Previous photo">‹</button>
           <button class="hero-nav hero-next" type="button" data-hero-next aria-label="Next photo">›</button>
@@ -314,7 +334,18 @@
           <div class="section-head reveal">
             <p class="kicker live-kicker"><span class="status-dot is-open" aria-hidden="true"></span>Live from Barki Social</p>
             <h2>Meet the Neighborhood Pack</h2>
-            <p>Fresh posts and pictures from dog owners, walkers, sitters, and groomers, updated automatically.</p>
+            <p>Come say hi! Happy pups and fresh posts from dog owners, walkers, sitters, and groomers, updated automatically.</p>
+          </div>
+          <div class="social-about reveal">
+            <div class="social-about-intro">
+              <h3>What is Barki Social?</h3>
+              <p>Barki Social is a free community for dog lovers and the people who care for their dogs. Groomers, walkers, sitters, and daycares share their work, and owners find people they trust.</p>
+            </div>
+            <ul class="social-about-points">
+              <li><span aria-hidden="true">📸</span><strong>See the work</strong>Before-and-afters, fresh cuts, and happy walks from local pros.</li>
+              <li><span aria-hidden="true">📍</span><strong>Find help nearby</strong>Search by service and town for groomers, walkers, and daycares.</li>
+              <li><span aria-hidden="true">🐾</span><strong>Share your pup</strong>Post pictures, swap tips, and say hi to the neighborhood pack.</li>
+            </ul>
           </div>
           <div class="social-feed" data-social-feed data-feed-url="https://www.barkisocial.com/api/public/feed?limit=6" aria-label="Live posts from Barki Social" aria-busy="true">
             <article class="social-card is-skeleton" aria-hidden="true"></article>
@@ -326,7 +357,7 @@
           </div>
           <div class="social-foot reveal">
             <p class="social-status" aria-live="polite"><span data-social-status>Connecting to Barki Social…</span> · <time data-social-updated>checking now</time></p>
-            <a class="btn btn-dark" href="https://www.barkisocial.com/" target="_blank" rel="noopener">Join Barki Social</a>
+            <a class="btn btn-dark social-join" href="https://www.barkisocial.com/" target="_blank" rel="noopener">Join the pack on Barki Social</a>
           </div>
         </div>
       </section>
@@ -437,10 +468,10 @@
       <!-- Join the pack -->
       <section class="pack">
         <div class="wrap pack-grid">
-          <a class="pack-link" href="mailto:hello@thebarkbershopclt.com?subject=Grooming%20job%20at%20Bark-Ber%20Shop" data-mail-subject="Grooming job at Bark-Ber Shop"><span>We're hiring</span>Groomers &amp; Bathers</a>
-          <a class="pack-link" href="mailto:hello@thebarkbershopclt.com?subject=Rescue%20%26%20volunteer%20grooming" data-mail-subject="Rescue & volunteer grooming"><span>Rescues &amp; shelters</span>Volunteer Grooming</a>
-          <a class="pack-link" href="mailto:hello@thebarkbershopclt.com?subject=Partnership%20with%20Bark-Ber%20Shop" data-mail-subject="Partnership with Bark-Ber Shop"><span>Daycares &amp; vets</span>Partner With Us</a>
-          <a class="pack-link" href="mailto:hello@thebarkbershopclt.com?subject=Gift%20card" data-mail-subject="Gift card"><span>Treat a friend</span>Gift Cards</a>
+          <a class="pack-link" href="/careers/"><span>We're hiring</span>Groomers &amp; Bathers</a>
+          <a class="pack-link" href="/volunteer/"><span>Rescues &amp; shelters</span>Volunteer Grooming</a>
+          <a class="pack-link" href="/partner/"><span>Daycares &amp; vets</span>Partner With Us</a>
+          <a class="pack-link" href="/gift-cards/"><span>Treat a friend</span>Gift Cards</a>
         </div>
       </section>
     </main>
@@ -464,6 +495,15 @@
             <li><a href="#gallery">Gallery</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#book" data-book>Book</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Work With Us</h4>
+          <ul>
+            <li><a href="/careers/">Careers</a></li>
+            <li><a href="/partner/">Partner with us</a></li>
+            <li><a href="/volunteer/">Volunteer grooming</a></li>
+            <li><a href="/gift-cards/">Gift cards</a></li>
           </ul>
         </div>
         <div>
@@ -496,6 +536,6 @@
       <span class="lightbox-count"></span>
     </div>
 
-    <script src="/script.js"></script>
+    <script src="/script.js?v=20261224b"></script>
   </body>
 </html>

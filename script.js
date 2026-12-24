@@ -542,6 +542,74 @@ function sendToSalon(subject, fields) {
   });
 }());
 
+// Request forms on their own pages (/partner/, /careers/, /volunteer/, /gift-cards/).
+// Each <form data-request-form="Subject prefix" data-subject-from="fieldName"> is sent to the salon:
+// required fields are checked, and every named field is included under its label text.
+(function initRequestForms() {
+  document.querySelectorAll('[data-request-form]').forEach(function (form) {
+    const status = form.querySelector('.form-status');
+    const submit = form.querySelector('[type="submit"]');
+
+    function labelFor(el) {
+      const label = el.closest('label');
+      if (!label) return el.name;
+      const text = Array.from(label.childNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join(' ').trim();
+      return text || el.name;
+    }
+    function isValid(el) {
+      const value = el.value.trim();
+      if (!el.required) return true;
+      if (el.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (el.type === 'tel') return value.replace(/\D/g, '').length >= 10;
+      return value.length >= 2;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.elements.botcheck && form.elements.botcheck.checked) return;
+
+      const inputs = Array.from(form.querySelectorAll('input[name], select[name], textarea[name]')).filter(function (el) { return el.name !== 'botcheck'; });
+      let firstBad = null;
+      inputs.forEach(function (el) {
+        const ok = isValid(el);
+        el.classList.toggle('is-invalid', !ok);
+        el.setAttribute('aria-invalid', String(!ok));
+        if (!ok && !firstBad) firstBad = el;
+      });
+      if (firstBad) {
+        status.className = 'form-status is-error';
+        status.textContent = 'Please fill in the highlighted fields.';
+        firstBad.focus();
+        return;
+      }
+
+      const fields = {};
+      inputs.forEach(function (el) { fields[labelFor(el)] = el.value.trim(); });
+      const subjectEl = form.elements[form.dataset.subjectFrom];
+      const subject = form.dataset.requestForm + (subjectEl && subjectEl.value.trim() ? ': ' + subjectEl.value.trim() : '');
+
+      submit.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+
+      sendToSalon(subject, fields)
+        .then(function (result) {
+          track('request_form', { form: form.dataset.requestForm, method: result });
+          status.className = 'form-status is-ok';
+          status.textContent = result === 'sent'
+            ? (form.dataset.thanks || 'Thanks! We’ll be in touch soon.')
+            : 'Your email app should open with everything filled in. Just hit send!';
+          if (result === 'sent') form.reset();
+        })
+        .catch(function () {
+          status.className = 'form-status is-error';
+          status.textContent = 'That didn’t go through. Please email us at ' + SALON.email + '.';
+        })
+        .finally(function () { submit.disabled = false; });
+    });
+  });
+}());
+
 // Gallery lightbox with keyboard and swipe
 (function initLightbox() {
   const box = document.querySelector('.lightbox');
@@ -797,7 +865,7 @@ function sendToSalon(subject, fields) {
   els.forEach(function (el) { io.observe(el); });
 }());
 
-// Hero carousel: cross-fades every 5 seconds; pauses on hover, keyboard focus, or a hidden tab.
+// Hero carousel: cross-fades every 5 seconds, each photo with its own announcement; pauses on hover, keyboard focus, or a hidden tab.
 // Arrows, dots, swipe, and the left/right keys move it by hand. No autoplay with reduced motion.
 (function initHeroCarousel() {
   const root = document.querySelector('[data-hero-carousel]');
@@ -805,6 +873,7 @@ function sendToSalon(subject, fields) {
   const slides = Array.from(root.querySelectorAll('.hero-slide'));
   if (slides.length < 2) return;
   const dotsWrap = root.querySelector('[data-hero-dots]');
+  const captions = Array.from(root.querySelectorAll('[data-hero-caption]'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index = 0;
   let timer = null;
@@ -827,6 +896,13 @@ function sendToSalon(subject, fields) {
       if (active) slide.removeAttribute('aria-hidden'); else slide.setAttribute('aria-hidden', 'true');
     });
     dots.forEach(function (dot, n) { dot.setAttribute('aria-current', String(n === index)); });
+    // Show the announcement that goes with this photo; hidden ones can't be tabbed to
+    captions.forEach(function (cap, n) {
+      const active = n === index;
+      cap.classList.toggle('is-active', active);
+      if (active) { cap.removeAttribute('aria-hidden'); cap.removeAttribute('tabindex'); }
+      else { cap.setAttribute('aria-hidden', 'true'); cap.setAttribute('tabindex', '-1'); }
+    });
     // Warm up the next photo so the fade never shows a blank frame
     const next = slides[(index + 1) % slides.length].querySelector('img');
     if (next && next.loading === 'lazy') next.loading = 'eager';
