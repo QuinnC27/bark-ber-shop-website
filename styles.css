@@ -707,3 +707,127 @@ address { font-style: normal; font: 500 22px/1.5 var(--font-display); margin-bot
 /* Sticker wiggles on hover */
 @keyframes wiggle { 0%, 100% { transform: rotate(-12deg); } 25% { transform: rotate(-4deg) scale(1.05); } 75% { transform: rotate(-18deg) scale(1.05); } }
 .hero-carousel:hover .hero-sticker { animation: wiggle .7s var(--ease); }
+
+
+/* =============================================================================
+   WARM & COZY: honey and apricot tones, soft rounded cards, gentle shadows.
+   Navy and barber-pole red stay as the brand anchors.
+   ============================================================================= */
+:root {
+  --bg: #fdf3e4;            /* warmer cream */
+  --tint: #fbe6cf;          /* soft apricot */
+  --tint-deep: #f6d3ae;
+  --sky: #f0a868;           /* honey-apricot accent (replaces the cool blue) */
+  --sun: #ffc857;           /* golden honey */
+  --sun-soft: #ffe9c2;
+  --ink-soft: #3b3a4a;
+  --muted: #7a6a5c;         /* warm grey-brown */
+  --line: #ecd6b6;
+  --white: #fffaf2;
+  --radius: 20px;
+  --shadow-soft: 0 2px 6px rgba(120, 62, 20, .06), 0 18px 40px -20px rgba(120, 62, 20, .32);
+  --shadow-lift: 0 4px 10px rgba(120, 62, 20, .08), 0 28px 56px -22px rgba(120, 62, 20, .42);
+}
+
+body { background: var(--bg); }
+::selection { background: var(--sun); color: var(--ink); }
+
+/* Top bars: peach banner, honey announcement */
+.app-banner { background: var(--tint-deep); }
+.announce { background: linear-gradient(90deg, #ffd27a, var(--sun) 50%, #ffd27a); }
+.site-header { background: rgba(253, 243, 228, .94); }
+
+/* Hero: a warm sunlit glow instead of a flat panel */
+.hero-copy { background:
+  radial-gradient(circle at 80% 18%, rgba(255, 200, 87, .38) 0, rgba(255, 200, 87, 0) 52%),
+  radial-gradient(circle at 10% 92%, rgba(240, 168, 104, .22) 0, rgba(240, 168, 104, 0) 48%),
+  var(--bg); }
+.hero-carousel { background: var(--tint); }
+.hero-sticker { background: var(--sun); box-shadow: 0 10px 24px -8px rgba(120, 62, 20, .45); border-color: var(--white); }
+.hero-app { border: 1.5px solid var(--line); border-radius: 16px; background: var(--white); box-shadow: var(--shadow-soft); }
+.hero-app:hover { background: var(--ink); border-color: var(--ink); }
+
+/* Warm sections: soft apricot with a gentle glow, no pinstripes */
+.section-tint { background-color: var(--tint); background-image:
+  radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, .55) 0, rgba(255, 255, 255, 0) 55%),
+  radial-gradient(ellipse at 90% 100%, rgba(255, 200, 87, .22) 0, rgba(255, 200, 87, 0) 50%); }
+
+/* Cards: rounded, soft borders, gentle shadows that lift on hover */
+.stats div, .service, .gallery-item, .review, .book-form, .lp-form-card, .map-card, .strip-track picture {
+  border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); background-color: var(--white);
+}
+.stats div:nth-child(2), .stats div:nth-child(3),
+.gallery-item:nth-child(even), .gallery-item:nth-child(3n),
+.strip-track picture:nth-child(even) { box-shadow: var(--shadow-soft); border-color: var(--line); }
+.service:hover, .gallery-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); background-color: #fff; }
+.gallery-item:hover { transform: translateY(-4px) rotate(-.6deg); }
+.strip-track { padding-block: 6px 28px; }
+.strip-track picture { border: 0; }
+.svc-dots { border-bottom-color: #e3c08f; }
+.service { gap: 12px; }
+
+/* Buttons: friendly pills with a soft glow */
+.btn { border-radius: 999px; }
+.btn-dark, .btn-dark:hover, .btn-line, .btn-line:hover, .btn-app, .btn-app:hover { box-shadow: 0 10px 22px -10px rgba(120, 62, 20, .55); }
+.btn-dark:hover, .btn-line:hover, .btn-app:hover { transform: translateY(-2px); }
+.btn-line { border-color: var(--ink); background: rgba(255, 250, 242, .6); }
+.size-picker { border-radius: 999px; border-width: 1.5px; background: var(--white); box-shadow: var(--shadow-soft); }
+.size-picker button + button { border-left-width: 1.5px; }
+.app-banner-cta, .chat-input-row button { border-radius: 999px; }
+
+/* Section heading underline: softer barber stripe */
+.section-head h2::after, .intro h2::after, .split-copy h2::after { border: 0; height: 8px; width: 80px; border-radius: 99px; opacity: .9; }
+
+/* Photos in the split section get a soft rounded frame on wide screens */
+@media (min-width: 861px) {
+  .split { padding: clamp(24px, 3vw, 40px); gap: clamp(24px, 3vw, 40px); }
+  .split-photo img { border-radius: 28px; box-shadow: var(--shadow-lift); }
+}
+
+/* App band: warm red-to-terracotta sunset */
+.app-band { background: linear-gradient(120deg, #b81f28 0%, var(--red) 45%, #d9512f 100%); }
+.app-icon { box-shadow: 0 14px 30px -10px rgba(60, 10, 10, .6); }
+.app-copy p:not(.kicker) { color: #ffe6dc; }
+
+/* Hours, FAQ and pack links: softer lines */
+.hours-head { border-bottom-width: 1.5px; }
+.faq { border-top: 1.5px solid var(--line); }
+.faq details { padding-inline: 4px; }
+.pack-grid { border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); box-shadow: var(--shadow-soft); }
+.pack-link:hover { background: var(--sun-soft); }
+
+/* Map: warm sepia instead of grayscale */
+.map-card iframe { filter: sepia(.28) saturate(.9) contrast(.97); }
+
+/* Footer: navy with a warm glow at the top */
+.site-footer { background: radial-gradient(ellipse at 50% 0%, rgba(240, 168, 104, .16) 0, rgba(240, 168, 104, 0) 60%), var(--ink); }
+
+/* Chat */
+.chat-panel { border: 1.5px solid var(--line); border-radius: 22px; }
+.chat-msg.bot { box-shadow: 0 2px 8px rgba(120, 62, 20, .08); }
+
+@media (max-width: 860px) {
+  .action-bar { border-top: 1.5px solid var(--line); box-shadow: 0 -8px 24px -12px rgba(120, 62, 20, .3); }
+}
+@media (max-width: 600px) {
+  .stats div { box-shadow: var(--shadow-soft); }
+  .size-picker { border-radius: 22px; }
+  .size-picker button:nth-child(n + 3) { border-top-width: 1.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service:hover, .gallery-item:hover { transform: none; }
+}
+.svc-extras { border-top: 1.5px solid var(--line); }
+
+/* Faint Bark-Ber Shop logo watermark fixed behind the whole page */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("/assets/logo-watermark.webp") center 58% / min(74vw, 760px) auto no-repeat;
+  opacity: .08; mix-blend-mode: multiply;
+}
+@media (max-width: 600px) { body::before { background-size: 92vw auto; opacity: .06; } }
+/* Let the watermark show softly through the hero text panel and apricot sections */
+.section-tint { background-color: rgba(249, 219, 190, .55); }
+.hero-copy { background:
+  radial-gradient(circle at 80% 18%, rgba(255, 200, 87, .38) 0, rgba(255, 200, 87, 0) 52%),
+  radial-gradient(circle at 10% 92%, rgba(240, 168, 104, .22) 0, rgba(240, 168, 104, 0) 48%); }
