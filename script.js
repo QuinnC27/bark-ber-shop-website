@@ -679,7 +679,7 @@ function sendToSalon(subject, fields) {
   const updatedTime = document.querySelector('[data-social-updated]');
   // Add ?localFeed to the page URL to preview against a Barki Social backend on localhost:3001
   const feedUrl = new URLSearchParams(window.location.search).has('localFeed')
-    ? 'http://localhost:3001/api/public/feed?limit=6'
+    ? 'http://localhost:3001/api/public/feed?limit=7'
     : feed.dataset.feedUrl;
   // Shown when a post has no photo of its own
   const fallbackPictures = [
@@ -865,6 +865,8 @@ function sendToSalon(subject, fields) {
         return response.json();
       })
       .then(function (data) {
+        // Barki Pet Grooming's own posts aren't shown on the Bark-Ber Shop site
+        if (Array.isArray(data.posts)) data.posts = data.posts.filter(function (post) { return !post.author || post.author.handle !== 'barki_pet_grooming'; }).slice(0, 6);
         if (!Array.isArray(data.posts) || data.posts.length === 0) throw new Error('No posts');
         if (statusText) statusText.textContent = activityMessage(data.posts);
         feed.replaceChildren(...data.posts.map(cardFor));
