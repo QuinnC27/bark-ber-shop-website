@@ -1319,3 +1319,52 @@ body::after { content: none; }
 .place-card figcaption { white-space: nowrap; }
 @media (min-width: 861px) { .place-card figcaption { font-size: 19px; } }
 @media (max-width: 860px) { .place-grid { grid-template-columns: 1fr 1fr; } .place-card figcaption { font-size: 15px; } }
+
+/* ===== FOOTER: little see-through Bark-Ber logos scattered across the navy ===== */
+.site-footer { isolation: isolate; overflow: hidden; }
+.site-footer::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: url(/assets/logo-footer.png), url(/assets/logo-footer.png), url(/assets/logo-footer.png),
+                    url(/assets/logo-footer.png), url(/assets/logo-footer.png), url(/assets/logo-footer.png), url(/assets/logo-footer.png);
+  background-repeat: no-repeat;
+  background-size: 92px, 120px, 78px, 104px, 86px, 112px, 70px;
+  background-position: 3% 14%, 31% 88%, 47% 6%, 64% 72%, 83% 12%, 97% 80%, 15% 62%;
+}
+.footer-inner, .footer-base { position: relative; }
+@media (max-width: 860px) {
+  .site-footer::before {
+    background-size: 64px, 78px, 56px, 70px, 60px, 74px, 52px;
+    background-position: 92% 3%, 8% 30%, 88% 46%, 10% 64%, 90% 80%, 50% 97%, 50% 18%;
+  }
+}
+
+/* ===== JAZZ TOGGLE (bottom left, off by default) ===== */
+.jazz-toggle {
+  position: fixed; left: 24px; bottom: 24px; z-index: 60;
+  display: flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px;
+  background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .45);
+  font: 700 12px/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase;
+  transition: background .2s ease, transform .2s ease;
+}
+.jazz-toggle:hover { background: var(--red); transform: translateY(-2px); }
+.jazz-icon { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff; border: 2px solid var(--bg); }
+.jazz-toggle:hover .jazz-icon { background: var(--ink); }
+.jazz-bars { display: none; align-items: flex-end; gap: 2px; height: 16px; }
+.jazz-bars i { display: block; width: 3px; height: 6px; background: currentColor; border-radius: 1px; animation: jazz-bounce .9s ease-in-out infinite; }
+.jazz-bars i:nth-child(2) { animation-delay: .2s; }
+.jazz-bars i:nth-child(3) { animation-delay: .45s; }
+.jazz-toggle.is-playing .jazz-icon svg { display: none; }
+.jazz-toggle.is-playing .jazz-bars { display: flex; }
+@keyframes jazz-bounce { 0%, 100% { height: 5px; } 50% { height: 16px; } }
+@media (prefers-reduced-motion: reduce) { .jazz-bars i { animation: none; height: 12px; } }
+.music-credit { flex-basis: 100%; font-size: 12px; opacity: .7; }
+.music-credit a { text-decoration: underline; }
+.footer-base { flex-wrap: wrap; row-gap: 6px; }
+@media (max-width: 860px) {
+  .jazz-label { display: none; }
+  .jazz-toggle { left: 16px; padding: 6px; }
+  body.has-action-bar .jazz-toggle { bottom: 72px; }
+  body.menu-open .jazz-toggle { visibility: hidden; }
+  body.has-action-bar.cta-in-view .jazz-toggle { bottom: 72px; }
+}
