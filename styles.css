@@ -831,3 +831,68 @@ body::before {
 .hero-copy { background:
   radial-gradient(circle at 80% 18%, rgba(255, 200, 87, .38) 0, rgba(255, 200, 87, 0) 52%),
   radial-gradient(circle at 10% 92%, rgba(240, 168, 104, .22) 0, rgba(240, 168, 104, 0) 48%); }
+
+/* =============================================================================
+   PHOTO BACKDROPS: faded grooming photos (Pexels, free license) behind the
+   Services, Community and Book sections, with the faint logo on top.
+   ============================================================================= */
+#services, #community, #book { position: relative; isolation: isolate; overflow: hidden; }
+#services::before, #community::before, #book::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  --wash: linear-gradient(180deg, rgba(253, 243, 228, .88) 0%, rgba(251, 230, 207, .80) 50%, rgba(253, 243, 228, .88) 100%);
+  background: var(--wash), var(--photo) center / cover no-repeat;
+}
+#services::after, #community::after, #book::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("/assets/logo-watermark.webp") center 50% / min(70vw, 680px) auto no-repeat;
+  opacity: .10; mix-blend-mode: multiply;
+}
+#services  { --photo: url("/assets/photos/bg-poodle-salon-1800.jpg"); }
+#community { --photo: url("/assets/photos/bg-brushing-1800.jpg"); }
+#book      { --photo: url("/assets/photos/bg-bath-1800.jpg"); }
+@media (max-width: 600px) {
+  #services::after, #community::after, #book::after { background-size: 92vw auto; opacity: .08; }
+}
+
+/* =============================================================================
+   BRIGHTER: lighter, sunnier cream; clearer photos; crisper whites.
+   Keeps the warm palette, navy and barber-pole red.
+   ============================================================================= */
+:root {
+  --bg: #fffaf1;            /* light, airy cream */
+  --tint: #fff1d8;          /* pale sunshine instead of apricot */
+  --tint-deep: #ffe3b3;
+  --sun: #ffc93c;           /* brighter golden yellow */
+  --sun-soft: #fff4d1;
+  --line: #f1e1c4;
+  --white: #ffffff;
+  --muted: #6b6159;
+  --shadow-soft: 0 2px 6px rgba(150, 90, 20, .05), 0 16px 36px -20px rgba(150, 90, 20, .26);
+  --shadow-lift: 0 4px 10px rgba(150, 90, 20, .07), 0 26px 50px -22px rgba(150, 90, 20, .34);
+}
+.site-header { background: rgba(255, 250, 241, .95); }
+.section-tint { background-color: rgba(255, 241, 216, .55); }
+.hero-copy { background:
+  radial-gradient(circle at 80% 18%, rgba(255, 214, 92, .42) 0, rgba(255, 214, 92, 0) 55%),
+  radial-gradient(circle at 10% 92%, rgba(255, 190, 120, .18) 0, rgba(255, 190, 120, 0) 48%); }
+
+/* Photos: a touch more light and color */
+.hero-slide img, .strip-track img, .split-photo img, .gallery-item img { filter: brightness(1.04) saturate(1.08); }
+.map-card iframe { filter: saturate(1.05); }
+
+/* Photo backdrops: show more of the photo, with a light sunny wash */
+#services::before, #community::before, #book::before {
+  --wash: linear-gradient(180deg, rgba(255, 250, 241, .82) 0%, rgba(255, 244, 222, .70) 50%, rgba(255, 250, 241, .82) 100%);
+  filter: brightness(1.06) saturate(1.1);
+}
+#book::after { opacity: .08; }
+
+/* Faint Bark-Ber Shop logo watermark inside each price card */
+.service { position: relative; isolation: isolate; overflow: hidden; }
+.service::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  right: -14px; bottom: -18px; width: 170px; height: 170px;
+  background: url("/assets/logo-watermark.webp") center / contain no-repeat;
+  opacity: .10; transform: rotate(-8deg);
+}
+@media (max-width: 600px) { .service::after { width: 130px; height: 130px; } }
