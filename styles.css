@@ -1368,3 +1368,23 @@ body::after { content: none; }
   body.menu-open .jazz-toggle { visibility: hidden; }
   body.has-action-bar.cta-in-view .jazz-toggle { bottom: 72px; }
 }
+
+/* ===== BOOKING MORE CENTRAL ===== */
+.book-online-btn { margin: 6px 0 22px; padding: 17px 32px; font-size: 14px; }
+.book-online-btn:hover { background: var(--red); border-color: var(--red); }
+.book-prompt { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 34px auto 0; padding: 20px 26px; max-width: 680px; background: #fffaf1; border-radius: 999px; box-shadow: 0 8px 22px rgba(11, 31, 56, .1); text-align: center; }
+.book-prompt p { margin: 0; font: 400 22px/1.2 var(--font-script); color: var(--ink); }
+.book-prompt p a { color: var(--red); }
+.book-prompt .btn:hover { background: var(--red); border-color: var(--red); }
+.service .svc-link {
+  display: inline-block; padding: 8px 16px; border: 0; border-radius: 999px;
+  background: var(--red); color: #fff; font: 700 11px/1 var(--font-display); letter-spacing: .16em; text-transform: uppercase;
+  transition: background .2s ease, transform .2s ease;
+}
+.service .svc-link:hover { background: var(--ink); color: #fff; transform: translateY(-1px); }
+.service .svc-link::after { content: ' →'; }
+@media (max-width: 640px) {
+  .book-prompt { border-radius: 18px; padding: 18px; gap: 12px; }
+  .book-prompt p { font-size: 20px; flex-basis: 100%; }
+  .book-online-btn { width: 100%; text-align: center; }
+}
