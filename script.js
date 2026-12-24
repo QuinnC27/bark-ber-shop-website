@@ -45,6 +45,7 @@ const SALON = {
   // Rotating messages in the top bar; the live open/closed status always shows first.
   announcements: [
     { text: 'New clients welcome · Request your first visit', href: '#book' },
+    { text: 'Join Barki Social and get $5 off your first groom', href: '#community' },
     { text: 'Get the Bark-Ber Shop app on the App Store', href: 'app' },
     { text: 'Proud Animal Behavior College mentor facility', href: '#abc-partner' },
     { text: 'Nail trims are walk-in friendly when a groomer is free', href: '#services' },

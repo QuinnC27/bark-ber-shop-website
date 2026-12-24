@@ -1388,3 +1388,122 @@ body::after { content: none; }
   .book-prompt p { font-size: 20px; flex-basis: 100%; }
   .book-online-btn { width: 100%; text-align: center; }
 }
+
+/* ===== BARKI SOCIAL CARDS: Bark-Ber snapshots instead of a generic social layout ===== */
+#community .social-feed { gap: 34px; padding-top: 16px; }
+#community .social-card {
+  position: relative; overflow: visible; padding: 12px 12px 0;
+  background: #fffaf1; border: 0; border-radius: 6px;
+  box-shadow: 0 16px 32px rgba(11, 31, 56, .16), 0 2px 4px rgba(11, 31, 56, .08);
+}
+@media (min-width: 861px) {
+  #community .social-card:nth-child(3n + 1) { transform: rotate(-1.8deg); }
+  #community .social-card:nth-child(3n + 2) { transform: rotate(.8deg); margin-top: 14px; }
+  #community .social-card:nth-child(3n + 3) { transform: rotate(1.6deg); }
+}
+#community .social-card:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 0 22px 40px rgba(11, 31, 56, .22); z-index: 2; }
+#community .social-card:not(.is-skeleton)::before {
+  content: ''; position: absolute; top: -11px; left: 50%; z-index: 2; width: 96px; height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(-45deg, var(--red) 0 8px, #fffaf1 8px 14px, var(--ink) 14px 22px, #fffaf1 22px 28px);
+  border-radius: 2px; box-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+}
+#community .social-card:nth-child(even)::before { transform: translateX(-50%) rotate(4deg); }
+#community .social-media { aspect-ratio: 4 / 3; border-radius: 3px; background: var(--sun-soft); }
+#community .social-body { padding: 16px 8px 0; gap: 12px; }
+#community .social-avatar { width: 44px; height: 44px; box-shadow: 0 0 0 2px #fffaf1, 0 0 0 4px var(--red); }
+#community .social-identity strong { font: 400 22px/1.1 var(--font-script); color: var(--ink); }
+#community .social-identity small { font: 600 10.5px/1.5 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: #8b6a55; }
+#community .social-verified { color: var(--red); font-family: var(--font-body); font-size: 15px; }
+#community .social-caption {
+  position: relative; padding-left: 26px;
+  font: italic 500 16px/1.55 var(--font-display); color: var(--ink);
+}
+#community .social-caption::before {
+  content: '\201C'; position: absolute; left: 0; top: -8px;
+  font: 400 44px/1 var(--font-script); color: var(--red);
+}
+#community .social-actions {
+  align-items: center; gap: 16px; margin: 4px -20px 0; padding: 12px 20px;
+  border-top: 0; border-radius: 0 0 6px 6px; background: var(--ink);
+}
+#community .social-actions a { color: #e9dfcf; font-size: 13px; }
+#community .social-actions a:hover { color: #fff; }
+#community .social-actions .social-view {
+  padding: 8px 14px; border-radius: 999px; background: var(--red); color: #fff;
+  font: 700 10.5px/1 var(--font-display); letter-spacing: .16em;
+}
+#community .social-actions .social-view::after { content: ' →'; }
+#community .social-actions .social-view:hover { background: #fff; color: var(--ink); }
+@media (max-width: 860px) {
+  #community .social-feed { gap: 18px; padding-top: 14px; padding-bottom: 14px; }
+  #community .social-card { padding: 10px 10px 0; }
+  #community .social-actions { margin: 4px -18px 0; padding: 11px 18px; }
+}
+.social-join-top { margin-top: 16px; padding: 14px 24px 14px 22px; font-size: 12.5px; }
+@media (max-width: 860px) { .social-join-top { width: 100%; text-align: center; } }
+.social-offer { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 12px 14px; border: 2px dashed var(--red); border-radius: 12px; background: #fff7ec; text-align: left; }
+.social-offer-amount { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--red); color: #fff; font: 400 26px/1 var(--font-script); transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(200, 35, 44, .35); }
+.social-offer-amount small { display: block; margin-top: -4px; font: 700 10px/1 var(--font-display); letter-spacing: .18em; text-transform: uppercase; }
+.social-offer p { margin: 0; font-size: 14.5px; line-height: 1.5; color: #5b3a2c; }
+.social-offer strong { display: block; font: 600 15.5px/1.3 var(--font-display); color: var(--ink); margin-bottom: 2px; }
+.social-offer-fine { display: block; margin-top: 4px; font-size: 12px; opacity: .75; }
+
+/* $5 offer: full-width coupon banner across the Barki Social box */
+.social-about .social-offer {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(18px, 3vw, 32px);
+  margin-top: 6px; padding: clamp(18px, 2.4vw, 26px) clamp(20px, 3vw, 34px);
+  border: 3px dashed var(--red); border-radius: 18px;
+  background: repeating-linear-gradient(-45deg, rgba(200, 35, 44, .035) 0 14px, transparent 14px 28px), #fff7ec;
+  text-align: left;
+}
+.social-about .social-offer-amount { width: clamp(92px, 10vw, 120px); height: clamp(92px, 10vw, 120px); font-size: clamp(40px, 4.4vw, 54px); border: 4px solid #fff; box-shadow: 0 0 0 3px var(--red), 0 10px 22px rgba(200, 35, 44, .35); }
+.social-about .social-offer-amount small { font-size: clamp(11px, 1.1vw, 14px); margin-top: -2px; }
+.social-offer-text { flex: 1; min-width: 0; }
+.social-offer-text p { margin: 0; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.5; color: #5b3a2c; }
+.social-offer-text .social-offer-title { font: 400 clamp(30px, 3.4vw, 42px)/1.05 var(--font-script); color: var(--red); margin-bottom: 6px; }
+.social-offer-text .social-offer-fine { margin-top: 6px; font-size: 12.5px; opacity: .75; }
+.social-about .social-offer .social-join-top { flex: none; margin: 0; padding: 17px 28px 17px 24px; font-size: 13.5px; }
+@media (max-width: 860px) {
+  .social-about .social-offer { flex-direction: column; text-align: center; }
+  .social-about .social-offer .social-join-top { width: 100%; }
+}
+
+/* ===== NOTHING CUT OFF: frames follow the photos' own shapes ===== */
+/* Laurel Oaks snapshots: whole photo, no fixed height */
+.place-grid .place-card img { height: auto; aspect-ratio: auto; }
+/* Barki Social posts: show each picture whole, whatever its shape */
+#community .social-media { aspect-ratio: auto; }
+#community .social-media img { height: auto; display: block; }
+#community .social-feed { align-items: start; }
+/* Doodle-on-the-bed photo: full height on phones and tablets */
+@media (max-width: 860px) { .split-photo img { aspect-ratio: auto; height: auto; } }
+
+/* ===== HERO: photos fit inside the pebble (shape unchanged) =====
+   The pebble shape moves from the photo to its frame; the whole photo sits inside it,
+   with a soft blur of the same photo filling the rest of the pebble. */
+.hero-slide {
+  position: relative; display: block; overflow: hidden; isolation: isolate;
+  border-radius: 58% 42% 38% 62% / 42% 55% 45% 58%;
+  box-shadow: 0 24px 50px -24px rgba(120, 62, 20, .55);
+  animation: blob-morph-a 12s ease-in-out infinite alternate;
+}
+.hero-slide::before {
+  content: ''; position: absolute; inset: -40px; z-index: -1;
+  background: var(--bg) var(--bgpos, center) / cover no-repeat;
+  filter: blur(26px) saturate(1.1) brightness(1.04);
+}
+.hero-slide { display: grid; place-items: center; height: 100%; min-height: 460px; }
+.hero-carousel .hero-slide img {
+  border-radius: 0; box-shadow: none; animation: none;
+  width: 100%; height: auto; min-height: 0; max-height: 100%; aspect-ratio: auto; object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+          mask-composite: intersect;
+}
+@media (max-width: 860px) {
+  .hero-slide { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  .hero-carousel .hero-slide img { width: auto; height: 100%; max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-slide { animation: none; } }
