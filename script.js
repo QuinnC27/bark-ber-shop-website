@@ -44,6 +44,7 @@ const SALON = {
 
   // Rotating messages in the top bar; the live open/closed status always shows first.
   announcements: [
+    { text: 'Grand Opening January 1, 2027 · Book your first visit', href: '#book' },
     { text: 'New clients welcome · Request your first visit', href: '#book' },
     { text: 'Get the Bark-Ber Shop app on the App Store', href: 'app' },
     { text: 'Proud Animal Behavior College mentor facility', href: '#abc-partner' },
@@ -949,6 +950,8 @@ function sendToSalon(subject, fields) {
   const io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) { entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target); });
     bar.classList.toggle('is-hidden', visible.size > 0);
+    // Phones also tuck the chat button away here, so it never covers the hero or footer buttons
+    document.body.classList.toggle('cta-in-view', visible.size > 0);
   });
   watch.forEach(function (el) { io.observe(el); });
 }());
