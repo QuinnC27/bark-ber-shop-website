@@ -786,9 +786,51 @@ function sendToSalon(subject, fields) {
       externalLink(post.postUrl, '', '◯ ' + (post.commentCount || 'Comment'), 'Comment on this post on Barki Social. ' + post.commentCount + ' comments'),
       externalLink(post.postUrl, 'social-view', 'View post')
     );
-    body.append(author, make('p', 'social-caption', post.body || 'Shared a new moment with the pack.'), actions);
+    body.append(author, make('p', 'social-caption', post.body || 'Shared a new moment with the pack.'));
+    const thread = threadFor(post);
+    if (thread) body.append(thread);
+    body.append(actions);
     card.append(media, body);
     return card;
+  }
+
+  // The newest few comments, shown under the caption like a thread
+  function threadFor(post) {
+    const comments = Array.isArray(post.comments) ? post.comments.filter(function (c) { return c && c.body && c.author; }) : [];
+    if (!comments.length) return null;
+    const thread = make('ul', 'social-thread');
+    thread.setAttribute('aria-label', 'Latest comments');
+    comments.forEach(function (comment) {
+      const item = make('li', 'social-comment');
+      if (comment.author.avatarUrl) {
+        const avatar = document.createElement('img');
+        avatar.className = 'social-comment-avatar';
+        avatar.src = comment.author.avatarUrl;
+        avatar.alt = '';
+        avatar.loading = 'lazy';
+        avatar.addEventListener('error', function () { avatar.replaceWith(make('span', 'social-comment-avatar', comment.author.displayName.charAt(0).toUpperCase())); }, { once: true });
+        item.append(avatar);
+      } else {
+        item.append(make('span', 'social-comment-avatar', comment.author.displayName.charAt(0).toUpperCase()));
+      }
+      const bubble = make('div', 'social-comment-bubble');
+      const head = make('div', 'social-comment-head');
+      head.append(
+        externalLink(comment.author.profileUrl || post.postUrl, 'social-comment-name', comment.author.displayName),
+        make('time', 'social-comment-time', timeAgo(comment.createdAt))
+      );
+      head.lastChild.dateTime = comment.createdAt;
+      bubble.append(head, make('p', 'social-comment-text', comment.body));
+      item.append(bubble);
+      thread.append(item);
+    });
+    const more = post.commentCount - comments.length;
+    if (more > 0) {
+      const li = make('li', 'social-comment-more');
+      li.append(externalLink(post.postUrl, '', 'View all ' + post.commentCount + ' comments'));
+      thread.append(li);
+    }
+    return thread;
   }
 
   function activityMessage(posts) {
