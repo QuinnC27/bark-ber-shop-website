@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/assets/photos/hero-doodle-1600.webp" imagesrcset="/assets/photos/hero-doodle-900.webp 900w, /assets/photos/hero-doodle-1600.webp 1600w" imagesizes="(max-width: 860px) 100vw, 60vw">
-    <link rel="stylesheet" href="/styles.css?v=20261224f">
+    <link rel="stylesheet" href="/styles.css?v=20261224g">
 
     <script type="application/ld+json">
     {
@@ -68,19 +68,10 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- Background video: a groomer at work (Pexels, free license), faded behind the whole page -->
-    <video class="page-bg-video" muted loop playsinline preload="none" poster="/assets/video/groomer-bg-poster.jpg" aria-hidden="true" tabindex="-1"></video>
-    <script>
-      // The faded background video plays on larger screens only. Phones, data-saver mode and
-      // reduced-motion visitors keep the still poster frame, which saves about 1.2 MB.
-      (function () {
-        const v = document.querySelector('.page-bg-video');
-        const saveData = navigator.connection && navigator.connection.saveData;
-        if (saveData || matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width: 639px)').matches) return;
-        v.src = '/assets/video/groomer-bg.mp4';
-        v.autoplay = true;
-        v.play && v.play().catch(function () {});
-      }());
-    </script>
+    <video class="page-bg-video" autoplay muted loop playsinline preload="auto" poster="/assets/video/groomer-bg-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="/assets/video/groomer-bg.mp4" type="video/mp4">
+    </video>
+    <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('.page-bg-video'); v.removeAttribute('autoplay'); v.pause(); }</script>
 
     <!-- Holiday banner: wreath background with a Happy Holidays greeting (hides itself after Jan 6, 2027) -->
     <aside class="holiday-banner" data-holiday-banner aria-label="Happy Holidays">
@@ -131,7 +122,7 @@
         <div class="hero-photo hero-carousel" data-hero-carousel aria-roledescription="carousel" aria-label="Freshly groomed pups and salon news">
           <picture class="hero-slide is-active" aria-roledescription="slide" aria-label="1 of 6">
             <source type="image/webp" srcset="/assets/photos/hero-doodle-900.webp 900w, /assets/photos/hero-doodle-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 60vw">
-            <img src="/assets/photos/hero-doodle-1600.jpg" alt="Freshly groomed apricot doodle wearing a checked bandana" width="1600" height="1200" fetchpriority="high">
+            <img src="/assets/photos/hero-doodle-1600.jpg" alt="Freshly groomed apricot doodle wearing a checked bandana" width="1600" height="1200">
           </picture>
           <picture class="hero-slide" aria-roledescription="slide" aria-label="2 of 6" aria-hidden="true">
             <source type="image/webp" srcset="/assets/photos/hero-goldendoodle-800.webp 800w, /assets/photos/hero-goldendoodle-1254.webp 1254w" sizes="(max-width: 860px) 100vw, 60vw">
@@ -155,7 +146,7 @@
           </picture>
           <!-- One announcement per slide, in the same order as the photos; script.js shows the matching one -->
           <div class="hero-captions">
-            <a class="hero-caption is-active" href="#book" data-book data-hero-caption><span class="hc-kicker">Now booking</span><strong class="hc-title">Book your first fresh cut</strong><span class="hc-cta">Book now →</span></a>
+            <a class="hero-caption is-active" href="#book" data-book data-hero-caption><span class="hc-kicker">Now booking</span><strong class="hc-title">A fresh cut for the holidays</strong><span class="hc-cta">Book now →</span></a>
             <a class="hero-caption" href="/partner/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Daycares &amp; vets</span><strong class="hc-title">Partner with us</strong><span class="hc-cta">Let’s team up →</span></a>
             <a class="hero-caption" href="/careers/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">We’re hiring</span><strong class="hc-title">Groomers &amp; bathers wanted</strong><span class="hc-cta">Apply now →</span></a>
             <a class="hero-caption" href="/gift-cards/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Treat a friend</span><strong class="hc-title">Give the gift of a fresh groom</strong><span class="hc-cta">Get a gift card →</span></a>
@@ -168,19 +159,18 @@
           <div class="hero-dots" data-hero-dots></div>
         </div>
         <div class="hero-copy">
-          <a class="opening-badge" href="#book" data-book><span class="opening-star" aria-hidden="true">★</span><span><strong>Grand Opening</strong> · <span class="nowrap">January 1, 2027</span></span><span class="opening-cta">Book now →</span></a>
-          <p class="kicker">Laurel Oaks Farm · Charlotte, NC</p>
-          <h1>Hey, ready for<br> a <span class="accent">fresh cut?</span></h1>
-          <p class="hero-lede">Your neighborhood express dog grooming shop. Expert care, convenient appointments and fresh cuts.</p>
+          <img class="hero-logo" src="/assets/logo-512.webp" alt="Bark-Ber Shop" width="512" height="512">
+          <p class="kicker">Charlotte, NC</p>
+          <h1>Hey,<br>ready for<br>a <span class="accent">fresh cut?</span></h1>
           <div class="hero-actions">
-            <a class="btn btn-dark btn-primary" href="#book" data-book>Book an appointment</a>
+            <a class="btn btn-dark" href="#book" data-book>Book an appointment</a>
             <a class="btn btn-line" href="sms:+18338056084" data-salon-text>Text the salon</a>
           </div>
-          <p class="hero-status"><span class="status-dot" data-status-dot aria-hidden="true"></span><span data-status-text>Checking today's hours…</span><span class="hero-where"> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Laurel+Oaks+Farm+Dog+Kennel%2C+16219+Youngblood+Rd.%2C+Charlotte%2C+NC+28278" target="_blank" rel="noopener" data-salon-directions>Get directions</a></span></p>
           <a class="hero-app" href="https://apps.apple.com/us/app/bark-ber-shop/id6847315029" target="_blank" rel="noopener">
             <img src="/assets/app-icon-192.png" alt="" width="44" height="44">
             <span><strong>Get the Bark-Ber Shop app</strong>Download on the App Store →</span>
           </a>
+          <p class="hero-status"><span class="status-dot" data-status-dot aria-hidden="true"></span><span data-status-text>Checking today's hours…</span></p>
         </div>
       </section>
 
@@ -544,6 +534,6 @@
       <span class="lightbox-count"></span>
     </div>
 
-    <script src="/script.js?v=20261224f"></script>
+    <script src="/script.js?v=20261224g"></script>
   </body>
 </html>
