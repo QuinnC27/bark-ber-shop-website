@@ -319,7 +319,23 @@ document.addEventListener('click', function (e) {
   const button = header?.querySelector('.menu-button');
   if (!header || !nav || !button) return;
 
+  // "More" dropdown: opens on click or tap; closes on Escape, an outside click, or choosing a link
+  const more = nav.querySelector('[data-nav-more]');
+  const moreButton = more?.querySelector('.nav-more-button');
+  const setMore = function (open) {
+    if (!more) return;
+    more.classList.toggle('is-open', open);
+    moreButton.setAttribute('aria-expanded', String(open));
+  };
+  moreButton?.addEventListener('click', function () { setMore(!more.classList.contains('is-open')); });
+  document.addEventListener('click', function (e) { if (more && !more.contains(e.target)) setMore(false); });
+  more?.addEventListener('focusout', function (e) { if (e.relatedTarget && !more.contains(e.relatedTarget)) setMore(false); });
+
   const setOpen = function (open) {
+    if (!open) setMore(false);
+    // The phone menu covers everything below the header, so first bring the header to the top of the screen
+    const headerTop = header.getBoundingClientRect().top;
+    if (open && headerTop > 0) window.scrollBy({ top: headerTop, behavior: 'instant' });
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     button.setAttribute('aria-expanded', String(open));
@@ -327,7 +343,11 @@ document.addEventListener('click', function (e) {
   };
   button.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
   nav.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { setOpen(false); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('keydown', function (e) { 
+    if (e.key !== 'Escape') return;
+    if (more?.classList.contains('is-open')) { setMore(false); moreButton.focus(); return; }
+    setOpen(false);
+  });
   document.addEventListener('click', function (e) {
     if (nav.classList.contains('is-open') && !header.contains(e.target)) setOpen(false);
   });
