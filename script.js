@@ -45,6 +45,7 @@ const SALON = {
   // Rotating messages in the top bar; the live open/closed status always shows first.
   announcements: [
     { text: 'New clients welcome · Request your first visit', href: '#book' },
+    { text: 'Coming soon: custom dog bandanas', href: 'text' },
     { text: 'Join Barki Social and get $5 off your first groom', href: '#community' },
     { text: 'Get the Bark-Ber Shop app on the App Store', href: 'app' },
     { text: 'Proud Animal Behavior College mentor facility', href: '#abc-partner' },
@@ -391,6 +392,7 @@ document.addEventListener('click', function (e) {
   const resolve = function (href) {
     if (href === 'instagram') return SALON.instagram;
     if (href === 'app') return SALON.appStore;
+    if (href === 'text') return 'sms:' + SALON.textPhone;
     if (href === '#book') return bookingHref();
     return href;
   };
