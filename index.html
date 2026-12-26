@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/assets/photos/hero-rudy-newyear-1086.webp" imagesrcset="/assets/photos/hero-rudy-newyear-800.webp 800w, /assets/photos/hero-rudy-newyear-1086.webp 1086w" imagesizes="(max-width: 860px) 100vw, 60vw">
-    <link rel="stylesheet" href="/styles.css?v=20261226ny">
+    <link rel="stylesheet" href="/styles.css?v=20261226go">
 
     <script type="application/ld+json">
     {
@@ -74,11 +74,13 @@
     <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('.page-bg-video'); v.removeAttribute('autoplay'); v.pause(); }</script>
 
     <!-- New Year banner: fireworks and a countdown to midnight in Charlotte (hides itself after Jan 6, 2027) -->
-    <aside class="ny-banner" data-ny-banner aria-label="Happy New Year">
+    <aside class="ny-banner" data-ny-banner aria-label="Happy New Year and grand opening">
       <p class="ny-text">Happy New Year<span>from all of us at the Bark-Ber Shop</span></p>
+      <p class="ny-open" data-grand-opening><strong>Grand Opening</strong> <span>Friday, January 1st</span></p>
       <p class="ny-count" data-ny-count hidden><span class="ny-lead">2027 in</span> <b data-d></b> <i>days</i> <b data-h></b> <i>hrs</i> <b data-m></b> <i>min</i> <b data-s></b> <i>sec</i></p>
     </aside>
-    <script>if (Date.now() > Date.UTC(2027, 0, 7, 5)) document.querySelector('[data-ny-banner]').hidden = true;</script>
+    <script>if (Date.now() > Date.UTC(2027, 0, 7, 5)) document.querySelector('[data-ny-banner]').hidden = true;
+      if (Date.now() >= Date.UTC(2027, 0, 2, 5)) document.querySelector('[data-grand-opening]').hidden = true; // the day after opening</script>
 
     <!-- App download banner (dismissible; remembered in localStorage) -->
     <aside class="app-banner" data-app-banner aria-label="Download the Bark-Ber Shop app">
@@ -163,7 +165,7 @@
           <!-- One announcement per slide, in the same order as the photos; script.js shows the matching one -->
           <div class="hero-captions">
             <a class="hero-caption is-active" href="sms:+18338056084" data-salon-text data-hero-caption><span class="hc-kicker">Coming soon</span><strong class="hc-title">Custom dog bandanas</strong><span class="hc-cta">Text us to ask →</span></a>
-            <a class="hero-caption" href="#book" data-book data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">New year, new ’do</span><strong class="hc-title">Start 2027 with a fresh cut</strong><span class="hc-cta">Book now →</span></a>
+            <a class="hero-caption" href="#book" data-book data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker" data-after-opening="New year, new ’do">Friday, January 1st</span><strong class="hc-title" data-after-opening="Start 2027 with a fresh cut">Grand Opening</strong><span class="hc-cta">Book now →</span></a>
             <a class="hero-caption" href="/partner/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Daycares &amp; vets</span><strong class="hc-title">Partner with us</strong><span class="hc-cta">Let’s team up →</span></a>
             <a class="hero-caption" href="/careers/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">We’re hiring</span><strong class="hc-title">Groomers &amp; bathers wanted</strong><span class="hc-cta">Apply now →</span></a>
             <a class="hero-caption" href="/gift-cards/" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Treat a friend</span><strong class="hc-title">Give the gift of a fresh groom</strong><span class="hc-cta">Get a gift card →</span></a>
@@ -574,6 +576,6 @@
       <span class="lightbox-count"></span>
     </div>
 
-    <script src="/script.js?v=20261226ny"></script>
+    <script src="/script.js?v=20261226go"></script>
   </body>
 </html>

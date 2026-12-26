@@ -43,7 +43,9 @@ const SALON = {
   hours: { 0: null, 1: null, 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 17] },
 
   // Rotating messages in the top bar; the live open/closed status always shows first.
+  // `until` (optional) drops a message after that moment.
   announcements: [
+    { text: 'Grand Opening · Friday, January 1st', href: '#book', until: Date.UTC(2027, 0, 2, 5) },
     { text: 'New clients welcome · Request your first visit', href: '#book' },
     { text: 'Coming soon: custom dog bandanas', href: 'text' },
     { text: 'Join Barki Social and get $5 off your first groom', href: '#community' },
@@ -397,7 +399,7 @@ document.addEventListener('click', function (e) {
     return href;
   };
   const rotation = [{ text: status.label, href: bookingHref(), isStatus: true }]
-    .concat(SALON.announcements.map(function (a) { return { text: a.text, href: resolve(a.href) }; }));
+    .concat(SALON.announcements.filter(function (a) { return !a.until || Date.now() < a.until; }).map(function (a) { return { text: a.text, href: resolve(a.href) }; }));
   let index = 0;
   let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer;
@@ -931,6 +933,11 @@ function sendToSalon(subject, fields) {
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(function (el) { io.observe(el); });
 }());
+
+// Once opening day is over, the grand opening slide goes back to its regular message.
+if (Date.now() >= Date.UTC(2027, 0, 2, 5)) {
+  document.querySelectorAll('[data-after-opening]').forEach(function (el) { el.textContent = el.dataset.afterOpening; });
+}
 
 // New Year: countdown to midnight in Charlotte, and one burst of confetti as the page opens.
 // Runs only while the New Year banner is showing; no confetti with reduced motion.
