@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/assets/photos/hero-rudy-newyear-1086.webp" imagesrcset="/assets/photos/hero-rudy-newyear-800.webp 800w, /assets/photos/hero-rudy-newyear-1086.webp 1086w" imagesizes="(max-width: 860px) 100vw, 60vw">
-    <link rel="stylesheet" href="/styles.css?v=20261226go">
+    <link rel="stylesheet" href="/styles.css?v=20261226em">
 
     <script type="application/ld+json">
     {
@@ -470,6 +470,27 @@
       </section>
 
       <!-- Visit -->
+      <!-- Email signup: sends the request, with the exact consent wording, to the salon inbox -->
+      <section class="section section-tint" id="email-updates" aria-labelledby="email-updates-title">
+        <div class="wrap news-grid">
+          <div class="reveal">
+            <h2 id="email-updates-title">Get Shop News by Email</h2>
+            <p>Hear about open grooming spots, specials and what’s new at the shop.</p>
+          </div>
+          <form class="book-form reveal" data-request-form="Email signup" data-subject-from="email" data-thanks="Thanks! You’re on the list." novalidate>
+            <div class="field-row">
+              <label>First name<input name="name" autocomplete="given-name" required></label>
+              <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            </div>
+            <label class="consent"><input type="checkbox" name="consent" value="Yes" required><span data-consent-text>Yes, send me marketing emails from the Bark-Ber Shop. I can unsubscribe at any time.</span></label>
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-dark btn-block" type="submit">Sign me up</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="consent-note">You don’t need to sign up to book. See our <a href="/privacy/">privacy policy</a>.</p>
+          </form>
+        </div>
+      </section>
+
       <section class="section" id="visit">
         <div class="wrap visit-grid">
           <div class="visit-info reveal">
@@ -576,6 +597,6 @@
       <span class="lightbox-count"></span>
     </div>
 
-    <script src="/script.js?v=20261226go"></script>
+    <script src="/script.js?v=20261226em"></script>
   </body>
 </html>

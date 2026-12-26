@@ -578,12 +578,16 @@ function sendToSalon(subject, fields) {
     function labelFor(el) {
       const label = el.closest('label');
       if (!label) return el.name;
+      // A consent box is reported with the exact words the visitor agreed to
+      const consent = label.querySelector('[data-consent-text]');
+      if (consent) return consent.textContent.trim();
       const text = Array.from(label.childNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join(' ').trim();
       return text || el.name;
     }
     function isValid(el) {
       const value = el.value.trim();
       if (!el.required) return true;
+      if (el.type === 'checkbox') return el.checked;
       if (el.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
       if (el.type === 'tel') return value.replace(/\D/g, '').length >= 10;
       return value.length >= 2;
@@ -609,7 +613,7 @@ function sendToSalon(subject, fields) {
       }
 
       const fields = {};
-      inputs.forEach(function (el) { fields[labelFor(el)] = el.value.trim(); });
+      inputs.forEach(function (el) { fields[labelFor(el)] = el.type === 'checkbox' && !el.checked ? 'No' : el.value.trim(); });
       const subjectEl = form.elements[form.dataset.subjectFrom];
       const subject = form.dataset.requestForm + (subjectEl && subjectEl.value.trim() ? ': ' + subjectEl.value.trim() : '');
 
