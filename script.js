@@ -752,116 +752,113 @@ function sendToSalon(subject, fields) {
     return fallbackPictures[hash % fallbackPictures.length];
   }
 
-  // Starter profiles serve the pack's dog photo as a cover image next to the owner avatar
-  function profileCoverFor(post) {
-    if (!post.author.avatarUrl) return null;
-    try {
-      const url = new URL(post.author.avatarUrl, window.location.href);
-      if (!url.pathname.startsWith('/starter-profiles/')) return null;
-      url.searchParams.set('kind', 'cover');
-      return url.href;
-    } catch (_) {
-      return null;
-    }
+  // Starter profiles are samples made by Barki Social, not real members, so their cards say so
+  function isSample(post) {
+    return String(post.id).startsWith('mock-') || /\/starter-profiles\//.test(post.author.avatarUrl || '');
   }
 
+  // Line icons, the same ones Barki Social uses (Lucide, ISC license)
+  const ICONS = {
+    pin: '<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+    heart: '<path d="M19 14c1.490-1.460 3-3.210 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.760 0-3 .5-4.500 2-1.500-1.500-2.740-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4.050 3 5.500l7 7Z"/>',
+    comment: '<path d="M7.900 20A9 9 0 1 0 4 16.100L2 22Z"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/>'
+  };
+  function icon(name) {
+    const el = make('span', 'bs-icon');
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
+    return el;
+  }
+
+  function avatarFor(author, className) {
+    const letter = function () { return make('span', className, author.displayName.charAt(0).toUpperCase()); };
+    if (!author.avatarUrl) return letter();
+    const img = document.createElement('img');
+    img.className = className;
+    img.src = author.avatarUrl;
+    img.alt = '';
+    img.addEventListener('error', function () { img.replaceWith(letter()); }, { once: true });
+    return img;
+  }
+
+  // Starter profiles serve their cover photo from the same address as their picture
+  function coverFor(post) {
+    if (/\/starter-profiles\//.test(post.author.avatarUrl || '')) {
+      const url = new URL(post.author.avatarUrl, window.location.href);
+      url.searchParams.set('kind', 'cover');
+      return url.href;
+    }
+    return fallbackPictureFor(post).src;
+  }
+
+  // A Barki Social profile: cover, picture, Follow, name and @handle, then the latest post
   function cardFor(post) {
-    const card = make('article', 'social-card');
-    const media = externalLink(post.postUrl, 'social-media', undefined, 'Open this post on Barki Social');
-    const image = document.createElement('img');
-    image.loading = 'lazy';
-    const useFallback = function () {
-      const picture = fallbackPictureFor(post);
-      image.src = picture.src;
-      image.alt = picture.alt;
-    };
-    const mediaUrl = post.media && (post.media.kind === 'VIDEO' ? post.media.posterUrl : post.media.url);
-    const cover = profileCoverFor(post);
-    if (mediaUrl) {
-      image.src = mediaUrl;
-      image.alt = post.body ? post.body.slice(0, 120) : 'Photo shared on Barki Social';
-    } else if (cover) {
-      image.src = cover;
-      image.alt = 'Dog photo from ' + post.author.displayName + "'s Barki Social profile";
-    } else {
-      useFallback();
-    }
-    image.addEventListener('error', useFallback, { once: true });
-    media.append(image);
-    if (post.media && post.media.kind === 'VIDEO') media.append(make('span', 'social-video', '▶'));
+    const author = post.author;
+    const sample = isSample(post);
+    const profileUrl = author.profileUrl || post.postUrl;
+    const card = make('article', 'bs-card');
 
-    const body = make('div', 'social-body');
-    const author = externalLink(post.author.profileUrl || post.postUrl, 'social-author');
-    if (post.author.avatarUrl) {
-      const avatar = document.createElement('img');
-      avatar.className = 'social-avatar';
-      avatar.src = post.author.avatarUrl;
-      avatar.alt = '';
-      avatar.loading = 'lazy';
-      author.append(avatar);
-    } else {
-      author.append(make('span', 'social-avatar', post.author.displayName.charAt(0).toUpperCase()));
-    }
-    const identity = make('span', 'social-identity');
-    const name = make('strong', '', post.author.displayName);
-    if (post.author.verified) name.append(make('span', 'social-verified', ' ✓'));
-    identity.append(name, make('small', '', [post.author.role, post.author.location, timeAgo(post.createdAt)].filter(Boolean).join(' · ')));
-    author.append(identity);
+    const cover = externalLink(profileUrl, 'bs-cover');
+    cover.tabIndex = -1;
+    cover.setAttribute('aria-hidden', 'true');
+    const coverImage = document.createElement('img');
+    coverImage.src = coverFor(post);
+    coverImage.alt = '';
+    coverImage.addEventListener('error', function () { coverImage.src = fallbackPictureFor(post).src; }, { once: true });
+    cover.append(coverImage);
 
-    const actions = make('div', 'social-actions');
-    actions.append(
-      externalLink(post.postUrl, '', '♡ ' + (post.likeCount || 'Like'), 'Like this post on Barki Social. ' + post.likeCount + ' likes'),
-      externalLink(post.postUrl, '', '◯ ' + (post.commentCount || 'Comment'), 'Comment on this post on Barki Social. ' + post.commentCount + ' comments'),
-      externalLink(post.postUrl, 'social-view', 'View post')
-    );
-    body.append(author, make('p', 'social-caption', post.body || 'Shared a new moment with the pack.'));
-    const thread = threadFor(post);
-    if (thread) body.append(thread);
-    body.append(actions);
-    card.append(media, body);
+    const top = make('div', 'bs-top');
+    top.append(avatarFor(author, 'bs-avatar'), externalLink(profileUrl, 'bs-follow', 'Follow', 'Follow ' + author.displayName + ' on Barki Social'));
+
+    const name = make('h3', 'bs-name');
+    name.append(externalLink(profileUrl, '', author.displayName));
+    if (author.verified) name.append(make('span', 'bs-verified', ' ✓'));
+    const handle = make('p', 'bs-handle', '@' + author.handle);
+    if (author.role) handle.append(' · ', make('strong', '', author.role));
+
+    const head = make('div', 'bs-head');
+    head.append(top, name);
+    if (sample) head.append(make('span', 'bs-sample', 'Sample profile'));
+    head.append(handle);
+    if (author.location) {
+      const place = make('p', 'bs-place');
+      place.append(icon('pin'), author.location);
+      head.append(place);
+    }
+
+    const latest = make('div', 'bs-post');
+    const by = make('div', 'bs-post-by');
+    const who = make('div', 'bs-post-who');
+    who.append(make('strong', '', author.displayName), make('span', '', sample ? 'Sample post' : timeAgo(post.createdAt)));
+    by.append(avatarFor(author, 'bs-post-avatar'), who);
+    latest.append(by, make('p', 'bs-text', post.body || 'Shared a new moment with the pack.'));
+    const photoUrl = post.media && (post.media.kind === 'VIDEO' ? post.media.posterUrl : post.media.url);
+    if (photoUrl) {
+      const photo = externalLink(post.postUrl, 'bs-photo', undefined, 'Open this post on Barki Social');
+      const img = document.createElement('img');
+      img.src = photoUrl;
+      img.alt = 'Photo from ' + author.displayName;
+      img.addEventListener('error', function () { photo.remove(); }, { once: true });
+      photo.append(img);
+      if (post.media.kind === 'VIDEO') photo.append(make('span', 'bs-play', '▶'));
+      latest.append(photo);
+    }
+
+    // Sample posts leave out the counts, because nobody real liked or commented
+    const bar = make('div', 'bs-bar');
+    [['heart', 'like', 'Like', post.likeCount], ['comment', 'comment', 'Comment', post.commentCount], ['share', 'share', 'Share', 0]].forEach(function (item) {
+      const a = externalLink(post.postUrl, 'bs-act bs-' + item[1], undefined, item[2] + ' this post on Barki Social');
+      a.append(icon(item[0]), !sample && item[3] ? String(item[3]) : item[2]);
+      bar.append(a);
+    });
+    latest.append(bar);
+    card.append(cover, head, latest);
     return card;
   }
 
-  // The newest few comments, shown under the caption like a thread
-  function threadFor(post) {
-    const comments = Array.isArray(post.comments) ? post.comments.filter(function (c) { return c && c.body && c.author; }) : [];
-    if (!comments.length) return null;
-    const thread = make('ul', 'social-thread');
-    thread.setAttribute('aria-label', 'Latest comments');
-    comments.forEach(function (comment) {
-      const item = make('li', 'social-comment');
-      if (comment.author.avatarUrl) {
-        const avatar = document.createElement('img');
-        avatar.className = 'social-comment-avatar';
-        avatar.src = comment.author.avatarUrl;
-        avatar.alt = '';
-        avatar.loading = 'lazy';
-        avatar.addEventListener('error', function () { avatar.replaceWith(make('span', 'social-comment-avatar', comment.author.displayName.charAt(0).toUpperCase())); }, { once: true });
-        item.append(avatar);
-      } else {
-        item.append(make('span', 'social-comment-avatar', comment.author.displayName.charAt(0).toUpperCase()));
-      }
-      const bubble = make('div', 'social-comment-bubble');
-      const head = make('div', 'social-comment-head');
-      head.append(
-        externalLink(comment.author.profileUrl || post.postUrl, 'social-comment-name', comment.author.displayName),
-        make('time', 'social-comment-time', timeAgo(comment.createdAt))
-      );
-      head.lastChild.dateTime = comment.createdAt;
-      bubble.append(head, make('p', 'social-comment-text', comment.body));
-      item.append(bubble);
-      thread.append(item);
-    });
-    const more = post.commentCount - comments.length;
-    if (more > 0) {
-      const li = make('li', 'social-comment-more');
-      li.append(externalLink(post.postUrl, '', 'View all ' + post.commentCount + ' comments'));
-      thread.append(li);
-    }
-    return thread;
-  }
-
   function activityMessage(posts) {
+    if (posts.every(isSample)) return 'Sample profiles from Barki Social';
     if (!hasPosts) return 'Connected · likes and comments update automatically';
     let newPosts = 0;
     let newLikes = 0;
@@ -886,8 +883,7 @@ function sendToSalon(subject, fields) {
   }
 
   function loadFeed() {
-    if (statusText && hasPosts) statusText.textContent = 'Checking for new activity…';
-    return fetch(feedUrl, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+        return fetch(feedUrl, { headers: { Accept: 'application/json' }, cache: 'no-store' })
       .then(function (response) {
         if (!response.ok) throw new Error('Feed unavailable');
         return response.json();

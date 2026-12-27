@@ -23,9 +23,9 @@
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/assets/photos/hero-rudy-newyear-1086.webp" imagesrcset="/assets/photos/hero-rudy-newyear-800.webp 800w, /assets/photos/hero-rudy-newyear-1086.webp 1086w" imagesizes="(max-width: 860px) 100vw, 60vw">
-    <link rel="stylesheet" href="/styles.css?v=20261226em">
+    <link rel="stylesheet" href="/styles.css?v=20261226bs">
 
     <script type="application/ld+json">
     {
@@ -391,12 +391,20 @@
       </section>
 
       <!-- Barki Social community feed -->
-      <section class="section section-tint" id="community">
+      <section class="section" id="community">
+        <div class="bs-topbar">
+          <div class="wrap bs-topbar-in">
+            <a class="bs-logo" href="https://www.barkisocial.com/" target="_blank" rel="noopener" aria-label="Barki Social"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><path fill="#2b4fd6" d="M32 4C16.5 4 4 15.4 4 29.5c0 8 4 15.1 10.3 19.8L12 60l12.6-6.6c2.4.5 4.8.8 7.4.8 15.5 0 28-11.4 28-25.5S47.5 4 32 4z"/><g fill="#e6b83d"><ellipse cx="32" cy="36" rx="9" ry="7.5"/><ellipse cx="20.5" cy="25" rx="4" ry="5"/><ellipse cx="28" cy="18.5" rx="4" ry="5.2"/><ellipse cx="36" cy="18.5" rx="4" ry="5.2"/><ellipse cx="43.5" cy="25" rx="4" ry="5"/></g></svg><span><b>Barki</b> <i>Social</i></span></a>
+            <nav class="bs-topbar-links" aria-label="Barki Social">
+              <a class="bs-signin" href="https://www.barkisocial.com/login" target="_blank" rel="noopener">Sign in</a>
+              <a class="bs-join" href="https://www.barkisocial.com/signup" target="_blank" rel="noopener">Join<span> Barki Social</span></a>
+            </nav>
+          </div>
+        </div>
         <div class="wrap">
           <div class="section-head reveal">
-            <p class="kicker live-kicker"><span class="status-dot is-open" aria-hidden="true"></span>Live from Barki Social</p>
-            <h2>Meet the Neighborhood Pack</h2>
-            <p>Come say hi! Happy pups and fresh posts from dog owners, walkers, sitters, and groomers, updated automatically.</p>
+            <h2>Meet the <em>Neighborhood Pack</em></h2>
+            <p>Here’s what profiles look like for dog owners, walkers, and sitters on Barki Social. The ones marked “Sample profile” are examples.</p>
           </div>
           <div class="social-about reveal">
             <div class="social-about-intro">
@@ -418,10 +426,10 @@
               <a class="btn btn-dark social-join social-join-top" href="https://www.barkisocial.com/signup" target="_blank" rel="noopener">Join now · it's free</a>
             </div>
           </div>
-          <div class="social-feed" data-social-feed data-feed-url="https://www.barkisocial.com/api/public/feed?limit=7" aria-label="Live posts from Barki Social" aria-busy="true">
-            <article class="social-card is-skeleton" aria-hidden="true"></article>
-            <article class="social-card is-skeleton" aria-hidden="true"></article>
-            <article class="social-card is-skeleton" aria-hidden="true"></article>
+          <div class="bs-feed" data-social-feed data-feed-url="https://www.barkisocial.com/api/public/feed?limit=7" aria-label="Profiles from Barki Social" aria-busy="true">
+            <article class="bs-card is-skeleton" aria-hidden="true"></article>
+            <article class="bs-card is-skeleton" aria-hidden="true"></article>
+            <article class="bs-card is-skeleton" aria-hidden="true"></article>
           </div>
           <div class="social-fallback" data-social-feed-fallback hidden>
             <p>The pack is out exploring. Open Barki Social to see the latest posts.</p>
@@ -597,6 +605,6 @@
       <span class="lightbox-count"></span>
     </div>
 
-    <script src="/script.js?v=20261226em"></script>
+    <script src="/script.js?v=20261226bs"></script>
   </body>
 </html>
