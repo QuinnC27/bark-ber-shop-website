@@ -934,9 +934,9 @@ function sendToSalon(subject, fields) {
   els.forEach(function (el) { io.observe(el); });
 }());
 
-// Once opening day is over, the grand opening slide goes back to its regular message.
+// Once opening day is over, take the grand opening flyer and its card out of the slideshow.
 if (Date.now() >= Date.UTC(2027, 0, 2, 5)) {
-  document.querySelectorAll('[data-after-opening]').forEach(function (el) { el.textContent = el.dataset.afterOpening; });
+  document.querySelectorAll('[data-opening-only]').forEach(function (el) { el.remove(); });
 }
 
 // New Year: countdown to midnight in Charlotte, and one burst of confetti as the page opens.
