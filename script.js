@@ -824,6 +824,12 @@ function joinEmailList(email, firstName) {
     const sample = isSample(post);
     const profileUrl = author.profileUrl || post.postUrl;
     const card = make('article', 'bs-card');
+    // A color the member picked on Barki Social wins over this card's usual one
+    const color = author.color;
+    if (color && /^#[0-9a-f]{6}$/i.test(color.pop) && /^#[0-9a-f]{6}$/i.test(color.soft)) {
+      card.style.setProperty('--pop', color.pop);
+      card.style.setProperty('--soft', color.soft);
+    }
 
     const cover = externalLink(profileUrl, 'bs-cover');
     cover.tabIndex = -1;
