@@ -1449,7 +1449,6 @@ body::after { content: none; }
 .bs-name a { text-decoration: none; }
 .bs-name a:hover { text-decoration: underline; }
 .bs-verified { color: var(--royal); }
-.bs-sample { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px; background: var(--royal-soft); color: #1a338c; font-size: 13px; font-weight: 800; line-height: 1.3; }
 .bs-handle, .bs-place { font-size: 15px; line-height: 1.45; color: var(--grey); }
 .bs-handle { margin-top: 5px; overflow-wrap: anywhere; }
 .bs-place { display: flex; align-items: center; gap: 5px; margin-top: 3px; }
@@ -1530,3 +1529,7 @@ body::after { content: none; }
 
 /* Slideshow pictures are clickable and open the same page as their card */
 .hero-slide { cursor: pointer; }
+
+/* Says the Barki Social cards are examples */
+.bs-note { margin: 0 0 16px; text-align: center; font: 600 15px/1.5 Nunito, var(--font-body); color: #fff; }
+.bs-note a { color: inherit; }

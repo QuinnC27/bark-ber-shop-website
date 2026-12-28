@@ -777,7 +777,7 @@ function joinEmailList(email, firstName) {
     return fallbackPictures[hash % fallbackPictures.length];
   }
 
-  // Starter profiles are samples made by Barki Social, not real members, so their cards say so
+  // Starter profiles are samples made by Barki Social, not real members; the note above the cards says so
   function isSample(post) {
     return String(post.id).startsWith('mock-') || /\/starter-profiles\//.test(post.author.avatarUrl || '');
   }
@@ -844,7 +844,6 @@ function joinEmailList(email, firstName) {
 
     const head = make('div', 'bs-head');
     head.append(top, name);
-    if (sample) head.append(make('span', 'bs-sample', 'Sample profile'));
     head.append(handle);
     if (author.location) {
       const place = make('p', 'bs-place');
@@ -855,7 +854,7 @@ function joinEmailList(email, firstName) {
     const latest = make('div', 'bs-post');
     const by = make('div', 'bs-post-by');
     const who = make('div', 'bs-post-who');
-    who.append(make('strong', '', author.displayName), make('span', '', sample ? 'Sample post' : timeAgo(post.createdAt)));
+    who.append(make('strong', '', author.displayName), make('span', '', sample ? author.role || '' : timeAgo(post.createdAt)));
     by.append(avatarFor(author, 'bs-post-avatar'), who);
     latest.append(by, make('p', 'bs-text', post.body || 'Shared a new moment with the pack.'));
     const photoUrl = post.media && (post.media.kind === 'VIDEO' ? post.media.posterUrl : post.media.url);
@@ -883,7 +882,7 @@ function joinEmailList(email, firstName) {
   }
 
   function activityMessage(posts) {
-    if (posts.every(isSample)) return 'Sample profiles from Barki Social';
+    if (posts.every(isSample)) return 'Example profiles from Barki Social';
     if (!hasPosts) return 'Connected · likes and comments update automatically';
     let newPosts = 0;
     let newLikes = 0;
