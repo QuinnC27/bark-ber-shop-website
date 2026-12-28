@@ -882,7 +882,6 @@ function joinEmailList(email, firstName) {
   }
 
   function activityMessage(posts) {
-    if (posts.every(isSample)) return 'Example profiles from Barki Social';
     if (!hasPosts) return 'Connected · likes and comments update automatically';
     let newPosts = 0;
     let newLikes = 0;
@@ -917,6 +916,8 @@ function joinEmailList(email, firstName) {
         if (Array.isArray(data.posts)) data.posts = data.posts.filter(function (post) { return !post.author || post.author.handle !== 'barki_pet_grooming'; }).slice(0, 6);
         if (!Array.isArray(data.posts) || data.posts.length === 0) throw new Error('No posts');
         if (statusText) statusText.textContent = activityMessage(data.posts);
+        // This line is for real members' activity; the note above the cards covers the examples
+        if (statusText) statusText.parentElement.hidden = data.posts.every(isSample);
         feed.replaceChildren(...data.posts.map(cardFor));
         snapshot = new Map(data.posts.map(function (post) { return [post.id, { likeCount: post.likeCount, commentCount: post.commentCount }]; }));
         feed.hidden = false;
