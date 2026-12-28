@@ -1350,7 +1350,7 @@ body::after { content: none; }
 
 
 /* Doodle-on-the-bed photo: full height on phones and tablets */
-@media (max-width: 860px) { .split-photo img { aspect-ratio: auto; height: auto; } }
+@media (max-width: 860px) { .split-photo img { aspect-ratio: auto; height: auto; } .split-photo img[height="1350"] { aspect-ratio: 2 / 3; } } /* saves the tall photo its space before it loads, so menu links land in the right place */
 
 /* ===== HERO: photos fit inside the pebble (shape unchanged) =====
    The pebble shape moves from the photo to its frame; the whole photo sits inside it,
@@ -1527,3 +1527,6 @@ body::after { content: none; }
   .nav-more.is-open .nav-more-list { align-items: center; padding: 6px 22px; border-radius: 18px; background: var(--sun-soft); }
   .site-nav .nav-more-list a { font: 600 18px/1.3 var(--font-display); padding: 9px 10px; }
 }
+
+/* Slideshow pictures are clickable and open the same page as their card */
+.hero-slide { cursor: pointer; }

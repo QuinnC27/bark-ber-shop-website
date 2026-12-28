@@ -21,6 +21,8 @@ const SALON = {
   // Free key from https://web3forms.com, which emails form + chat requests to the salon.
   // Leave empty and requests open the visitor's email app instead.
   web3formsKey: '',
+  // The Bark-Ber Shop's own OneSignal app (same as the iPhone app). This ID is public; never put the API key here.
+  oneSignalAppId: 'c3ba060e-fa7a-4ea9-8f32-494990a1653c',
 
   // Google tags load only on these hosts, so local previews never send analytics or conversions.
   productionHosts: ['thebarkbershopclt.com', 'www.thebarkbershopclt.com'],
@@ -504,6 +506,22 @@ function sendToSalon(subject, fields) {
     });
 }
 
+// The Bark List: adds the visitor to the salon's OneSignal email list
+function joinEmailList(email, firstName) {
+  const joined = new Intl.DateTimeFormat('en-CA', { timeZone: SALON.timeZone }).format(new Date()); // YYYY-MM-DD
+  return fetch('https://api.onesignal.com/apps/' + SALON.oneSignalAppId + '/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      properties: { tags: { first_name: firstName, bark_list: joined } },
+      subscriptions: [{ type: 'Email', token: email, enabled: true }]
+    })
+  }).then(function (r) {
+    if (!r.ok) throw new Error('OneSignal ' + r.status);
+    return 'sent';
+  });
+}
+
 // Appointment request form
 (function initBookForm() {
   const form = document.querySelector('[data-book-form]');
@@ -625,7 +643,10 @@ function sendToSalon(subject, fields) {
       status.className = 'form-status';
       status.textContent = 'Sending…';
 
-      sendToSalon(subject, fields)
+      const request = form.hasAttribute('data-email-list')
+        ? joinEmailList(form.elements.email.value.trim(), form.elements.name.value.trim())
+        : sendToSalon(subject, fields);
+      request
         .then(function (result) {
           track('request_form', { form: form.dataset.requestForm, method: result });
           status.className = 'form-status is-ok';
@@ -1062,7 +1083,14 @@ if (Date.now() >= Date.UTC(2027, 0, 2, 5)) {
     if (touchX === null) return;
     const dx = e.changedTouches[0].clientX - touchX;
     touchX = null;
-    if (Math.abs(dx) > 40) { go(index + (dx < 0 ? 1 : -1)); restart(); }
+    if (Math.abs(dx) > 40) { swipedAt = Date.now(); go(index + (dx < 0 ? 1 : -1)); restart(); }
+  });
+  // Clicking anywhere on a slide opens the same page as the button on its card.
+  // The card itself is the real link, so keyboards and screen readers already have it.
+  let swipedAt = 0;
+  root.addEventListener('click', function (e) {
+    if (!e.target.closest('.hero-slide') || Date.now() - swipedAt < 500) return;
+    if (captions[index]) captions[index].click();
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
 

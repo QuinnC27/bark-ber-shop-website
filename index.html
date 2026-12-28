@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="/assets/photos/hero-rudy-newyear-1086.webp" imagesrcset="/assets/photos/hero-rudy-newyear-800.webp 800w, /assets/photos/hero-rudy-newyear-1086.webp 1086w" imagesizes="(max-width: 860px) 100vw, 60vw">
-    <link rel="stylesheet" href="/styles.css?v=20261226why">
+    <link rel="stylesheet" href="/styles.css?v=20261227list">
 
     <script type="application/ld+json">
     {
@@ -113,6 +113,7 @@
         <div class="nav-more" data-nav-more>
           <button class="nav-more-button" type="button" aria-expanded="false" aria-controls="nav-more-list">More</button>
           <div class="nav-more-list" id="nav-more-list">
+            <a href="#email-updates">Join The Bark List</a>
             <a href="#community">Barki Social</a>
             <a href="#faq">FAQ</a>
             <a href="/tips/">Tips</a>
@@ -134,17 +135,22 @@
       <!-- Hero -->
       <section class="hero" data-hero>
         <div class="hero-photo hero-carousel" data-hero-carousel aria-roledescription="carousel" aria-label="Freshly groomed pups and salon news">
-          <picture style="--bg:url('/assets/photos/hero-rudy-newyear-800.jpg')" class="hero-slide is-active" aria-roledescription="slide" aria-label="1 of 3">
+          <picture style="--bg:url('/assets/photos/hero-rudy-newyear-800.jpg')" class="hero-slide is-active" aria-roledescription="slide" aria-label="1 of 4">
             <source type="image/webp" srcset="/assets/photos/hero-rudy-newyear-800.webp 800w, /assets/photos/hero-rudy-newyear-1086.webp 1086w" sizes="(max-width: 860px) 100vw, 60vw">
             <img src="/assets/photos/hero-rudy-newyear-1086.jpg" alt="Curly apricot doodle in a plaid bandana with the name Rudy on it, in front of New Year fireworks" width="1086" height="1086">
           </picture>
           <!-- Grand opening flyer. script.js takes this slide and its card down the day after opening. -->
-          <picture style="--bg:#5cc3f5" class="hero-slide" data-opening-only aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
-            <source media="(max-width: 860px)" type="image/webp" srcset="/assets/photos/hero-grand-opening-phone.webp?v=8">
-            <source type="image/webp" srcset="/assets/photos/hero-grand-opening-800.webp?v=8 800w, /assets/photos/hero-grand-opening-1254.webp?v=8 1254w" sizes="(max-width: 860px) 100vw, 60vw">
-            <img src="/assets/photos/hero-grand-opening-1254.jpg?v=8" alt="Bark-Ber Shop grand opening flyer with Rudy the doodle: Friday, January 1st, 16219 Youngblood Rd., Charlotte" width="1254" height="1254" loading="lazy">
+          <picture style="--bg:#5cc3f5" class="hero-slide" data-opening-only aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+            <source media="(max-width: 860px)" type="image/webp" srcset="/assets/photos/hero-grand-opening-phone.webp?v=10">
+            <source type="image/webp" srcset="/assets/photos/hero-grand-opening-800.webp?v=10 800w, /assets/photos/hero-grand-opening-1254.webp?v=10 1254w" sizes="(max-width: 860px) 100vw, 60vw">
+            <img src="/assets/photos/hero-grand-opening-1254.jpg?v=10" alt="Bark-Ber Shop grand opening flyer: Friday, January 1st, 16219 Youngblood Rd., Charlotte" width="1254" height="1254" loading="lazy">
           </picture>
-          <picture style="--bg:#2b4fd6" class="hero-slide" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+          <picture style="--bg:#ffc928" class="hero-slide" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+            <source media="(max-width: 860px)" type="image/webp" srcset="/assets/photos/hero-book-now-phone.webp">
+            <source type="image/webp" srcset="/assets/photos/hero-book-now-800.webp 800w, /assets/photos/hero-book-now-1254.webp 1254w" sizes="(max-width: 860px) 100vw, 60vw">
+            <img src="/assets/photos/hero-book-now-1254.jpg" alt="Bark-Ber Shop flyer: Book now. Fresh cuts for every pup. Full grooms, spa baths and nail trims." width="1254" height="1254" loading="lazy">
+          </picture>
+          <picture style="--bg:#2b4fd6" class="hero-slide" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
             <source media="(max-width: 860px)" type="image/webp" srcset="/assets/photos/hero-barki-social-phone.webp">
             <source type="image/webp" srcset="/assets/photos/hero-barki-social-800.webp 800w, /assets/photos/hero-barki-social-1254.webp 1254w" sizes="(max-width: 860px) 100vw, 60vw">
             <img src="/assets/photos/hero-barki-social-1254.jpg" alt="Barki Social flyer: the free social network for dog people. $5 off your first groom." width="1254" height="1254" loading="lazy">
@@ -152,6 +158,7 @@
           <div class="hero-captions">
             <a class="hero-caption is-active" href="#book" data-book data-hero-caption><span class="hc-kicker">Fresh for the new year</span><strong class="hc-title">Look as good as Rudy</strong><span class="hc-cta">Book now →</span></a>
             <a class="hero-caption" data-opening-only href="#book" data-book data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Now booking</span><strong class="hc-title">Save your pup’s spot</strong><span class="hc-cta">Book now →</span></a>
+            <a class="hero-caption" href="#book" data-book data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Easy online booking</span><strong class="hc-title">Treat your pup</strong><span class="hc-cta">Book now →</span></a>
             <a class="hero-caption" href="#community" data-hero-caption aria-hidden="true" tabindex="-1"><span class="hc-kicker">Free to join</span><strong class="hc-title">Join the pack, get $5 off</strong><span class="hc-cta">See how →</span></a>
           </div>
           <div class="hero-sticker" aria-hidden="true"><span>Fresh cuts<em>Happy tails</em></span></div>
@@ -465,14 +472,14 @@
       </section>
 
       <!-- Visit -->
-      <!-- Email signup: sends the request, with the exact consent wording, to the salon inbox -->
+      <!-- The Bark List: adds the visitor straight to the OneSignal email list (joinEmailList in script.js) -->
       <section class="section section-tint" id="email-updates" aria-labelledby="email-updates-title">
         <div class="wrap news-grid">
           <div class="reveal">
-            <h2 id="email-updates-title">Get Shop News by Email</h2>
-            <p>Hear about open grooming spots, specials and what’s new at the shop.</p>
+            <h2 id="email-updates-title">Join The Bark List</h2>
+            <p>Be first to hear about open grooming spots, specials and shop news, sent to your email.</p>
           </div>
-          <form class="book-form reveal" data-request-form="Email signup" data-subject-from="email" data-thanks="Thanks! You’re on the list." novalidate>
+          <form class="book-form reveal" data-request-form="Email signup" data-email-list data-thanks="Thanks! You’re on The Bark List." novalidate>
             <div class="field-row">
               <label>First name<input name="name" autocomplete="given-name" required></label>
               <label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -592,6 +599,6 @@
       <span class="lightbox-count"></span>
     </div>
 
-    <script src="/script.js?v=20261227hours"></script>
+    <script src="/script.js?v=20261227signal"></script>
   </body>
 </html>
