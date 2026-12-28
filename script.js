@@ -745,6 +745,7 @@ function joinEmailList(email, firstName) {
   let hasPosts = false;
   let lastUpdated = null;
   let snapshot = new Map();
+  let lastDrawn = '';
 
   function timeAgo(value) {
     const seconds = Math.round((new Date(value).getTime() - Date.now()) / 1000);
@@ -807,18 +808,18 @@ function joinEmailList(email, firstName) {
     return img;
   }
 
-  // Starter profiles serve their cover photo from the same address as their picture
-  function coverFor(post) {
+  // Example cards each get a different one of Barki Social's six starter covers, so no photo repeats
+  function coverFor(post, index) {
     if (/\/starter-profiles\//.test(post.author.avatarUrl || '')) {
-      const url = new URL(post.author.avatarUrl, window.location.href);
-      url.searchParams.set('kind', 'cover');
-      return url.href;
+      return new URL('/starter-profiles/pack-00' + (index % 6 + 1) + '?kind=cover', new URL(post.author.avatarUrl, window.location.href)).href;
     }
     return fallbackPictureFor(post).src;
   }
 
+  const ROLE_EMOJI = { 'Dog owner': '🐶', 'Dog walker': '🦮', 'Dog sitter': '🏡', Groomer: '✂️', 'Grooming salon': '✂️' };
+
   // A Barki Social profile: cover, picture, Follow, name and @handle, then the latest post
-  function cardFor(post) {
+  function cardFor(post, index) {
     const author = post.author;
     const sample = isSample(post);
     const profileUrl = author.profileUrl || post.postUrl;
@@ -828,10 +829,11 @@ function joinEmailList(email, firstName) {
     cover.tabIndex = -1;
     cover.setAttribute('aria-hidden', 'true');
     const coverImage = document.createElement('img');
-    coverImage.src = coverFor(post);
+    coverImage.src = coverFor(post, index);
     coverImage.alt = '';
     coverImage.addEventListener('error', function () { coverImage.src = fallbackPictureFor(post).src; }, { once: true });
     cover.append(coverImage);
+    const badge = author.role ? make('span', 'bs-role', (ROLE_EMOJI[author.role] || '🐾') + ' ' + author.role) : null;
 
     const top = make('div', 'bs-top');
     top.append(avatarFor(author, 'bs-avatar'), externalLink(profileUrl, 'bs-follow', 'Follow', 'Follow ' + author.displayName + ' on Barki Social'));
@@ -840,7 +842,6 @@ function joinEmailList(email, firstName) {
     name.append(externalLink(profileUrl, '', author.displayName));
     if (author.verified) name.append(make('span', 'bs-verified', ' ✓'));
     const handle = make('p', 'bs-handle', '@' + author.handle);
-    if (author.role) handle.append(' · ', make('strong', '', author.role));
 
     const head = make('div', 'bs-head');
     head.append(top, name);
@@ -852,11 +853,10 @@ function joinEmailList(email, firstName) {
     }
 
     const latest = make('div', 'bs-post');
-    const by = make('div', 'bs-post-by');
-    const who = make('div', 'bs-post-who');
-    who.append(make('strong', '', author.displayName), make('span', '', sample ? author.role || '' : timeAgo(post.createdAt)));
-    by.append(avatarFor(author, 'bs-post-avatar'), who);
-    latest.append(by, make('p', 'bs-text', post.body || 'Shared a new moment with the pack.'));
+    const bubble = make('div', 'bs-bubble');
+    bubble.append(make('p', 'bs-text', post.body || 'Shared a new moment with the pack.'));
+    if (!sample) bubble.append(make('p', 'bs-when', timeAgo(post.createdAt)));
+    latest.append(bubble);
     const photoUrl = post.media && (post.media.kind === 'VIDEO' ? post.media.posterUrl : post.media.url);
     if (photoUrl) {
       const photo = externalLink(post.postUrl, 'bs-photo', undefined, 'Open this post on Barki Social');
@@ -877,7 +877,9 @@ function joinEmailList(email, firstName) {
       bar.append(a);
     });
     latest.append(bar);
-    card.append(cover, head, latest);
+    card.append(cover);
+    if (badge) card.append(badge);
+    card.append(head, latest);
     return card;
   }
 
@@ -918,7 +920,13 @@ function joinEmailList(email, firstName) {
         if (statusText) statusText.textContent = activityMessage(data.posts);
         // This line is for real members' activity; the note above the cards covers the examples
         if (statusText) statusText.parentElement.hidden = data.posts.every(isSample);
-        feed.replaceChildren(...data.posts.map(cardFor));
+        // Redraw only when something changed, so cards don't jump under the pointer every 15 seconds
+        const drawn = JSON.stringify(data.posts);
+        if (drawn !== lastDrawn || !data.posts.every(isSample)) {
+          feed.classList.toggle('is-first', !hasPosts);
+          feed.replaceChildren(...data.posts.map(cardFor));
+          lastDrawn = drawn;
+        }
         snapshot = new Map(data.posts.map(function (post) { return [post.id, { likeCount: post.likeCount, commentCount: post.commentCount }]; }));
         feed.hidden = false;
         feed.setAttribute('aria-busy', 'false');

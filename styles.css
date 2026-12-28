@@ -1533,3 +1533,50 @@ body::after { content: none; }
 /* Says the Barki Social cards are examples */
 .bs-note { margin: 0 0 16px; text-align: center; font: 600 15px/1.5 Nunito, var(--font-body); color: #fff; }
 .bs-note a { color: inherit; }
+
+/* ===== BARKI SOCIAL CARDS, THE FUN VERSION: a color per card, scalloped photos, stickers, speech bubbles ===== */
+.bs-feed { gap: 34px 28px; padding-block: 10px; }
+.bs-card { --pop: #d02a48; --soft: #ffe9ec; position: relative; border-radius: 30px; border: 0; padding: 5px; background: #fff; transform: rotate(var(--tilt, -1.2deg)); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s; }
+.bs-card:nth-child(6n+2) { --pop: #0b7568; --soft: #dcf7f1; --tilt: .9deg; }
+.bs-card:nth-child(6n+3) { --pop: #7439c9; --soft: #f0e7ff; --tilt: -.7deg; }
+.bs-card:nth-child(6n+4) { --pop: #b94a06; --soft: #ffecd9; --tilt: 1.1deg; }
+.bs-card:nth-child(6n+5) { --pop: #bb2580; --soft: #ffe6f4; --tilt: -.9deg; }
+.bs-card:nth-child(6n) { --pop: #1d5fbf; --soft: #e0efff; --tilt: 1.2deg; }
+.bs-cover { aspect-ratio: 2.3 / 1; border-radius: 24px 24px 0 0; overflow: hidden; background: var(--pop);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, radial-gradient(12px at 50% 0, #000 97%, transparent) bottom / 24px 12px repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat, radial-gradient(12px at 50% 0, #000 97%, transparent) bottom / 24px 12px repeat-x; }
+.bs-cover img { transition: transform .6s var(--ease); }
+.bs-role { position: absolute; top: 14px; right: 12px; z-index: 1; padding: 8px 14px; border-radius: 999px; background: var(--sunny); color: var(--navy); font-size: 15px; font-weight: 900; line-height: 1.1; transform: rotate(4deg); box-shadow: 0 4px 0 rgba(18, 26, 51, .28); }
+.bs-avatar { width: 108px; height: 108px; margin-top: -58px; border: 5px solid #fff; box-shadow: 0 0 0 5px var(--pop); z-index: 1; }
+.bs-top { padding-left: 5px; }
+.bs-follow { padding: 12px 24px; background: var(--pop); font-size: 16px; font-weight: 900; box-shadow: 0 4px 0 rgba(18, 26, 51, .3); transition: transform .15s, box-shadow .15s; }
+.bs-follow:hover { background: var(--pop); transform: translateY(2px); box-shadow: 0 2px 0 rgba(18, 26, 51, .3); }
+#community .bs-name { margin-top: 16px; font-size: 26px; color: var(--pop); }
+.bs-head { padding-bottom: 6px; }
+.bs-post { padding-top: 10px; border-top: 0; }
+.bs-bubble { position: relative; margin: 8px 0 16px; padding: 15px 18px; border-radius: 22px; background: var(--soft); }
+.bs-bubble::before { content: ''; position: absolute; left: 38px; top: -11px; border: 12px solid transparent; border-top: 0; border-bottom-color: var(--soft); }
+.bs-bubble .bs-text { margin: 0; font-size: 16.5px; font-weight: 600; }
+.bs-when { margin-top: 6px; font-size: 13.5px; color: var(--grey); }
+.bs-bar { flex-wrap: nowrap; gap: 4px; padding-top: 0; border-top: 0; }
+.bs-act { padding: 10px 13px; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.bs-act:hover { text-decoration: none; transform: scale(1.1) rotate(-3deg); }
+.bs-like:hover svg { fill: currentColor; }
+@media (hover: hover) {
+  .bs-card:hover { transform: rotate(0) translateY(-10px); box-shadow: 0 30px 54px -18px rgba(18, 26, 51, .7); }
+  .bs-card:hover .bs-cover img { transform: scale(1.07); }
+  .bs-card:hover .bs-avatar { animation: bs-wag .6s ease-in-out; }
+}
+.bs-feed.is-first .bs-card { animation: bs-pop .55s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.bs-feed.is-first .bs-card:nth-child(2) { animation-delay: .08s; }
+.bs-feed.is-first .bs-card:nth-child(3) { animation-delay: .16s; }
+.bs-feed.is-first .bs-card:nth-child(n+4) { animation-delay: .24s; }
+@keyframes bs-wag { 25% { transform: rotate(-9deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-5deg); } }
+@keyframes bs-pop { from { opacity: 0; transform: scale(.85) rotate(4deg); } }
+@media (max-width: 1080px) and (min-width: 861px) { .bs-feed { gap: 26px 18px; } .bs-head, .bs-post { padding-inline: 14px; } .bs-act { gap: 4px; padding: 9px 6px; font-size: 12.5px; } .bs-follow { padding-inline: 16px; } }
+@media (max-width: 860px) { .bs-feed { gap: 20px; padding-block: 14px 34px; } .bs-act { gap: 5px; padding-inline: 9px; } }
+/* Button row sizes itself to the card, whatever the screen */
+.bs-post { container-type: inline-size; }
+@container (max-width: 300px) { .bs-act { gap: 4px; padding-inline: 7px; font-size: 12.5px; } }
+@container (max-width: 236px) { .bs-act { padding-inline: 10px; } .bs-act svg { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bs-card, .bs-avatar, .bs-act, .bs-follow, .bs-cover img { animation: none !important; transition: none; } }
