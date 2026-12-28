@@ -42,6 +42,9 @@ const SALON = {
   // Opening hours by day (0 = Sunday). [open, close] in 24h hours, or null when closed.
   hours: { 0: null, 1: null, 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 17] },
 
+  // Before this moment (midnight in Charlotte on opening day) the shop shows as closed, with this message.
+  grandOpening: { from: Date.UTC(2027, 0, 1, 5), label: 'Opens Friday, January 1st' },
+
   // Rotating messages in the top bar; the live open/closed status always shows first.
   // `until` (optional) drops a message after that moment.
   announcements: [
@@ -214,6 +217,7 @@ function getSalonStatus() {
   const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
   const minutes = (Number(parts.hour) % 24) * 60 + Number(parts.minute);
   const today = SALON.hours[day];
+  if (Date.now() < SALON.grandOpening.from) return { day: day, today: today, isOpen: false, label: SALON.grandOpening.label };
   const isOpen = Boolean(today && minutes >= today[0] * 60 && minutes < today[1] * 60);
 
   let label;
