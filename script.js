@@ -45,12 +45,12 @@ const SALON = {
   hours: { 0: null, 1: null, 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 17] },
 
   // Before this moment (midnight in Charlotte on opening day) the shop shows as closed, with this message.
-  grandOpening: { from: Date.UTC(2027, 0, 1, 5), label: 'Opens Friday, January 1st' },
+  grandOpening: { from: Date.UTC(2027, 0, 2, 5), label: 'Opens Saturday, January 2nd' },
 
   // Rotating messages in the top bar; the live open/closed status always shows first.
   // `until` (optional) drops a message after that moment.
   announcements: [
-    { text: 'Grand Opening · Friday, January 1st', href: '#book', until: Date.UTC(2027, 0, 2, 5) },
+    { text: 'Grand Opening · Saturday, January 2nd', href: '#book', until: Date.UTC(2027, 0, 3, 5) },
     { text: 'New clients welcome · Request your first visit', href: '#book' },
     { text: 'Coming soon: custom dog bandanas', href: 'text' },
     { text: 'Join Barki Social and get $5 off your first groom', href: '#community' },
@@ -974,7 +974,7 @@ function joinEmailList(email, firstName) {
 }());
 
 // Once opening day is over, take the grand opening flyer and its card out of the slideshow.
-if (Date.now() >= Date.UTC(2027, 0, 2, 5)) {
+if (Date.now() >= Date.UTC(2027, 0, 3, 5)) {
   document.querySelectorAll('[data-opening-only]').forEach(function (el) { el.remove(); });
 }
 
