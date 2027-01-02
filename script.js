@@ -44,13 +44,9 @@ const SALON = {
   // Opening hours by day (0 = Sunday). [open, close] in 24h hours, or null when closed.
   hours: { 0: null, 1: null, 2: [8, 17], 3: [8, 17], 4: [8, 17], 5: [8, 17], 6: [8, 17] },
 
-  // Before this moment (midnight in Charlotte on opening day) the shop shows as closed, with this message.
-  grandOpening: { from: Date.UTC(2027, 0, 2, 5), label: 'Opens Saturday, January 2nd' },
-
   // Rotating messages in the top bar; the live open/closed status always shows first.
   // `until` (optional) drops a message after that moment.
   announcements: [
-    { text: 'Grand Opening · Saturday, January 2nd', href: '#book', until: Date.UTC(2027, 0, 3, 5) },
     { text: 'New clients welcome · Request your first visit', href: '#book' },
     { text: 'Coming soon: custom dog bandanas', href: 'text' },
     { text: 'Join Barki Social and get $5 off your first groom', href: '#community' },
@@ -219,7 +215,6 @@ function getSalonStatus() {
   const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
   const minutes = (Number(parts.hour) % 24) * 60 + Number(parts.minute);
   const today = SALON.hours[day];
-  if (Date.now() < SALON.grandOpening.from) return { day: day, today: today, isOpen: false, label: SALON.grandOpening.label };
   const isOpen = Boolean(today && minutes >= today[0] * 60 && minutes < today[1] * 60);
 
   let label;
@@ -971,68 +966,6 @@ function joinEmailList(email, firstName) {
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(function (el) { io.observe(el); });
-}());
-
-// Once opening day is over, take the grand opening flyer and its card out of the slideshow.
-if (Date.now() >= Date.UTC(2027, 0, 3, 5)) {
-  document.querySelectorAll('[data-opening-only]').forEach(function (el) { el.remove(); });
-}
-
-// New Year: countdown to midnight in Charlotte, and one burst of confetti as the page opens.
-// Runs only while the New Year banner is showing; no confetti with reduced motion.
-(function initNewYear() {
-  const banner = document.querySelector('[data-ny-banner]');
-  if (!banner || banner.hidden) return;
-  const midnight = Date.UTC(2027, 0, 1, 5);
-  const count = banner.querySelector('[data-ny-count]');
-  const put = function (key, n) { count.querySelector('[data-' + key + ']').textContent = n; };
-  let timer = null;
-  function tick() {
-    const left = Math.ceil((midnight - Date.now()) / 1000);
-    if (left <= 0) { count.hidden = true; window.clearInterval(timer); return; }
-    put('d', Math.floor(left / 86400));
-    put('h', Math.floor(left / 3600) % 24);
-    put('m', Math.floor(left / 60) % 60);
-    put('s', left % 60);
-    count.hidden = false;
-  }
-  timer = window.setInterval(tick, 1000);
-  tick();
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  canvas.className = 'ny-confetti';
-  canvas.setAttribute('aria-hidden', 'true');
-  const w = canvas.width = window.innerWidth;
-  const h = canvas.height = window.innerHeight;
-  document.body.appendChild(canvas);
-  const colors = ['#ffd23f', '#c8232c', '#6db8e8', '#0b1f38', '#fffbf3'];
-  const bits = Array.from({ length: Math.min(170, Math.round(w / 6)) }, function (_, i) {
-    return { x: Math.random() * w, y: -20 - Math.random() * h * .7, vy: 170 + Math.random() * 190, sway: Math.random() * 6.3, spin: 2 + Math.random() * 5, size: 7 + Math.random() * 7, color: colors[i % colors.length] };
-  });
-  let start = null;
-  function frame(now) {
-    if (start === null) start = now;
-    const t = (now - start) / 1000;
-    ctx.clearRect(0, 0, w, h);
-    let falling = false;
-    bits.forEach(function (b) {
-      const y = b.y + b.vy * t;
-      if (y > h + 20) return;
-      falling = true;
-      ctx.save();
-      ctx.translate(b.x + Math.sin(b.sway + t * 2) * 26, y);
-      ctx.rotate(b.sway + t * b.spin);
-      ctx.scale(1, Math.cos(b.sway + t * b.spin * 1.4));
-      ctx.fillStyle = b.color;
-      ctx.fillRect(-b.size / 2, -b.size / 4, b.size, b.size / 2);
-      ctx.restore();
-    });
-    if (falling && t < 12) window.requestAnimationFrame(frame); else canvas.remove();
-  }
-  window.requestAnimationFrame(frame);
 }());
 
 // Hero carousel: cross-fades every 5 seconds, each photo with its own announcement; pauses on hover, keyboard focus, or a hidden tab.
